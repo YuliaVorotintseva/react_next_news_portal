@@ -1,0 +1,3 @@
+[submodule "src/shared/ui"]
+	path = src/shared/ui
+	url = https://gitlab.softdev.pw/purrweb/design-system/web-components.git
