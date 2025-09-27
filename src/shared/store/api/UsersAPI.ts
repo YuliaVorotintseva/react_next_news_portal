@@ -1,13 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { REQUEST_URL } from "@/shared/config/env";
 import { UpdateUserRequestData, User } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
+import { ENV } from "@/shared/config/env";
 
 export const UsersAPI = createApi({
   reducerPath: "usersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: REQUEST_URL,
+    baseUrl: ENV.apiUrl,
   }),
   tagTypes: ["User"],
   endpoints: (builder) => ({

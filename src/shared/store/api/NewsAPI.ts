@@ -6,13 +6,13 @@ import {
   GetManyNewsResponseData,
   News,
 } from "@/shared/types/types";
-import { REQUEST_URL } from "@/shared/config/env";
 import { ROUTES } from "@/shared/config/routes";
+import { ENV } from "@/shared/config/env";
 
 export const NewsAPI = createApi({
   reducerPath: "newsApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: REQUEST_URL,
+    baseUrl: ENV.apiUrl,
   }),
   tagTypes: ["News"],
   endpoints: (builder) => ({
