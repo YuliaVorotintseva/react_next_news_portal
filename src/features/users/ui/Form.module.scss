@@ -1,0 +1,50 @@
+$bg-main-color: var(--background-main-color);
+$bg-secondary-color: var(--background-secondary-color);
+
+.auth {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $bg-secondary-color;
+}
+
+.auth__wrapper {
+  position: relative;
+}
+
+.btn__to_signin {
+  position: absolute;
+  top: 0;
+  left: 16px;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 34.72vw;
+  border-radius: 16px;
+  background-color: $bg-main-color;
+  padding: 50px 4.17vw;
+}
+
+.form__title {
+  margin-bottom: 40px;
+}
+
+.form__inputs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.link__to_signup {
+  margin-top: 32px;
+}
+
+.form__btn {
+  margin-top: 48px;
+}
