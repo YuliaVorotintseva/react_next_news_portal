@@ -10,7 +10,7 @@
 !.yarn/releases
 !.yarn/versions
 
-/src/shared/ui
+/packages/ui-kit
 
 # testing
 /coverage

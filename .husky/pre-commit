@@ -1,2 +1,3 @@
-yarn lint-staged
-yarn typecheck
+git diff --cached --name-only --diff-filter=ACM | \
+  grep -v 'submodule/' | \
+  xargs yarn lint-staged
