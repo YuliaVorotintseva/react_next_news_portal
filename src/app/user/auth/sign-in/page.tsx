@@ -1,3 +1,3 @@
-import SignInPage from "@/app/page";
+import { SignInPage } from "@/pages/user/sign-in";
 
 export default SignInPage;
