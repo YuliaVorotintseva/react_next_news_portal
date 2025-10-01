@@ -59,13 +59,14 @@ const SignUpForm: FC = () => {
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
         <IconButton
-          size="small"
+          size="large"
           icon={<BackIcon />}
+          className={styles.btn__to_signin}
           onClick={() => router.push(ROUTES.SIGN_IN)}
         />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
-            <h3 className={styles.form__title}>Создать аккаунт</h3>
+            <h1 className={styles.form__title}>Создать аккаунт</h1>
             <div className={styles.form__inputs}>
               <BaseInputController
                 name="username"
@@ -87,7 +88,7 @@ const SignUpForm: FC = () => {
               />
             </div>
             {signUpError && <span>{signUpError}</span>}
-            <Button type="submit" text="Создать" />
+            <Button type="submit" text="Создать" className={styles.form__btn} />
           </form>
         </FormProvider>
       </div>

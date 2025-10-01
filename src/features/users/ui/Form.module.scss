@@ -1,6 +1,8 @@
 $bg-main-color: var(--background-main-color);
 $bg-secondary-color: var(--background-secondary-color);
-$btn-color: var(--control-main-color);
+$btn-main-color: var(--control-main-color);
+$btn-hover-color: var(--control-hover-color);
+$btn-pressed-color: var(--control-pressed-color);
 
 .auth {
   display: flex;
@@ -17,7 +19,17 @@ $btn-color: var(--control-main-color);
 .btn__to_signin {
   position: absolute;
   top: 0;
-  left: 16px;
+  left: -64px;
+  background-color: $bg-main-color;
+  color: $btn-main-color;
+}
+
+.btn__to_signin:hover {
+  background-color: $btn-hover-color;
+}
+
+.btn__to_signin:active {
+  background-color: $btn-pressed-color;
 }
 
 .auth__form {
@@ -46,14 +58,14 @@ $btn-color: var(--control-main-color);
 }
 
 .link__to_signup {
-  color: $btn-color;
+  color: $btn-main-color;
   font-weight: bold;
 }
 
 .link__to_signup::after {
   transform: translateY(-4px);
   content: "";
-  background: $btn-color;
+  background: $btn-main-color;
   position: absolute;
   width: 100%;
   height: 1px;
@@ -61,6 +73,10 @@ $btn-color: var(--control-main-color);
 
 .form__btn {
   margin-top: 48px;
-  background-color: $btn-color;
+  background-color: $btn-main-color;
   width: 100%;
+}
+
+.form__btn:hover{
+  background-color: $btn-hover-color !important;
 }
