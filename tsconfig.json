@@ -19,9 +19,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "components/*": ["./packages/ui-kit/src/components/*"],
+      "icons/*": ["./packages/ui-kit/src/icons/*"],
+      "helpers/*": ["./packages/ui-kit/src/helpers/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "packages/ui"]
+  "exclude": ["node_modules", "packages/ui-kit"]
 }
