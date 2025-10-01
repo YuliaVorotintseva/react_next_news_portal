@@ -1,4 +1,4 @@
-$border-color: var(--border-main-color);
+$bg-color: var(--background-main-color);
 
 .container {
   display: flex;
@@ -6,6 +6,8 @@ $border-color: var(--border-main-color);
   gap: 24px;
   width: 31.9vw;
   padding: 32px 24px;
+  border-radius: 20px;
+  background-color: $bg-color;
 }
 
 .news__item {

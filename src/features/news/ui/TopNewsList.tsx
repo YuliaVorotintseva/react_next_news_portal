@@ -1,25 +1,28 @@
-import { FC, useState } from "react";
-import { useRouter } from "next/router";
+"use client";
+
+import { FC, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { News } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
+import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetTopNewsQuery } from "@/shared/store/api/NewsAPI";
-import { Divider } from "../../../../packages/ui-kit/src/components/divider/divider";
-import Spinner from "../../../../packages/ui-kit/src/components/spinner/spinner";
-import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
+import { Divider } from "components/divider/divider";
+import Spinner from "components/spinner/spinner";
+import Button from "components/buttons/button/button";
 
 import styles from "./TopNewsList.module.scss";
 
 export const TopNewsList: FC = () => {
   const router = useRouter();
-  const { data, isLoading } = useGetTopNewsQuery();
+  const { data: posts, isLoading } = useGetTopNewsQuery();
   const [currentNews, setCurrentNews] = useState<News[]>([]);
 
-  if (!data) {
-    return <span>Популярные новости не найдены</span>;
-  } else {
-    setCurrentNews(data.results.slice(0, 5));
-  }
+  useEffect(() => {
+    posts &&
+      posts?.length !== 0 &&
+      setCurrentNews(currentNews.concat(posts.slice(0, 5)));
+  }, [posts]);
 
   return (
     <>
@@ -27,30 +30,36 @@ export const TopNewsList: FC = () => {
         <Spinner />
       ) : (
         <div className={styles.container}>
-          <h3>Популярные новости</h3>
+          <h2>Популярные новости</h2>
           <div>
-            {currentNews.map((news) => (
-              <>
-                <div
-                  className={styles.news__item}
-                  onClick={() => router.push(`${ROUTES.NEWS}/${news.id}`)}
-                >
-                  <div className={styles.item__header}>
-                    <h5>{news.title}</h5>
-                    <span>{news.createdAt}</span>
+            {currentNews ? (
+              currentNews.map((news) => (
+                <div key={news.id}>
+                  <div
+                    className={styles.news__item}
+                    onClick={() => router.push(`${ROUTES.NEWS}/${news.id}`)}
+                  >
+                    <div className={styles.item__header}>
+                      <h5>{news.title}</h5>
+                      <span>{getFormattedDate(news.createdAt)}</span>
+                    </div>
+                    <p>{news.shortDescription}</p>
                   </div>
-                  <p>{news.shortDescription}</p>
+                  <Divider />
                 </div>
-                <Divider />
-              </>
-            ))}
+              ))
+            ) : (
+              <div className={styles.info}>
+                <span>Новости не найдены</span>
+              </div>
+            )}
           </div>
-          <Button
-            text="Показать еще"
-            onClick={() =>
-              setCurrentNews(currentNews.concat(data.results.slice(5)))
-            }
-          />
+          {currentNews.length < 10 && (
+            <Button
+              text="Показать еще"
+              onClick={() => setCurrentNews(currentNews.concat(posts.slice(5)))}
+            />
+          )}
         </div>
       )}
     </>

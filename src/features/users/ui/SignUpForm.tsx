@@ -48,7 +48,7 @@ const SignUpForm: FC = () => {
       LocalStorageService.setAccessToken(data.accessToken);
       LocalStorageService.setRefreshToken(data.refreshToken);
 
-      router.push(ROUTES.NEWS);
+      router.replace(ROUTES.NEWS);
     } catch (error: unknown) {
       console.log(error);
       setSignUpError("Пароли не совпадают");
