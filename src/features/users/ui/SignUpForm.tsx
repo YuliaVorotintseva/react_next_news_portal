@@ -2,14 +2,15 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
 import { LocalStorageService } from "@/shared/services/LocalStorageService";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
 import { RequestData } from "@/shared/types/types";
 import { BackIcon } from "@/shared/assets/icons/BackIcon";
-import { BaseInput } from "../../../../packages/ui-kit/src/components/inputs/base-input/base-input";
+import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
+import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import IconButton from "../../../../packages/ui-kit/src/components/buttons/icon-button/icon-button";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 
@@ -60,100 +61,33 @@ const SignUpForm: FC = () => {
         <IconButton
           size="small"
           icon={<BackIcon />}
-          className={styles.btn__to_signin}
           onClick={() => router.push(ROUTES.SIGN_IN)}
         />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h3 className={styles.form__title}>Создать аккаунт</h3>
             <div className={styles.form__inputs}>
-              <Controller
+              <BaseInputController
                 name="username"
                 control={control}
-                rules={{ required: "Это поле должно быть заполнено" }}
-                render={({ field }) => (
-                  <BaseInput
-                    {...field}
-                    label="Логин"
-                    placeholder="Введите логин"
-                  />
-                )}
+                label="Логин"
+                placeholder="Введите логин"
               />
-              <Controller
+              <PasswordInputController
                 name="password"
                 control={control}
-                rules={{
-                  required: "Это поле должно быть заполнено",
-                  validate: (value) => {
-                    if (!value || value.trim() === "") {
-                      return true;
-                    }
-
-                    if (value.length < 8) {
-                      return "Пароль должен содержать минимум 8 символов";
-                    }
-
-                    if (!/[A-Z]/.test(value)) {
-                      return "Пароль должен содержать заглавную букву";
-                    }
-
-                    if (!/[0-9]/.test(value)) {
-                      return "Пароль должен содержать цифру";
-                    }
-
-                    if (!/[~!?@#$%^&*\-(){}><|"'.,:;]/.test(value)) {
-                      return "Пароль должен содержать минимум один из следующих символов: ~!?@#$%^&*_-+()[]{}></|\"'.,:;";
-                    }
-                  },
-                }}
-                render={({ field }) => (
-                  <BaseInput
-                    {...field}
-                    type="password"
-                    label="Пароль"
-                    placeholder="Введите пароль"
-                  />
-                )}
+                label="Пароль"
+                placeholder="Введите пароль"
               />
-              <Controller
+              <PasswordInputController
                 name="confirm"
                 control={control}
-                rules={{
-                  required: "Это поле должно быть заполнено",
-                  validate: (value) => {
-                    if (!value || value.trim() === "") {
-                      return true;
-                    }
-
-                    if (value.length < 8) {
-                      return "Пароль должен содержать минимум 8 символов";
-                    }
-
-                    if (!/[A-Z]/.test(value)) {
-                      return "Пароль должен содержать заглавную букву";
-                    }
-
-                    if (!/[0-9]/.test(value)) {
-                      return "Пароль должен содержать цифру";
-                    }
-
-                    if (!/[~!?@#$%^&*\-(){}><|"'.,:;]/.test(value)) {
-                      return "Пароль должен содержать минимум один из следующих символов: ~!?@#$%^&*_-+()[]{}></|\"'.,:;";
-                    }
-                  },
-                }}
-                render={({ field }) => (
-                  <BaseInput
-                    {...field}
-                    type="password"
-                    label="Подтвердить пароль"
-                    placeholder="Введите пароль еще раз"
-                  />
-                )}
+                label="Подтвердить пароль"
+                placeholder="Введите пароль еще раз"
               />
             </div>
             {signUpError && <span>{signUpError}</span>}
-            <Button type="submit" text="Создать" className={styles.form__btn} />
+            <Button type="submit" text="Создать" />
           </form>
         </FormProvider>
       </div>

@@ -2,17 +2,18 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
 import { LocalStorageService } from "@/shared/services/LocalStorageService";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
 import { RequestData } from "@/shared/types/types";
-
-import styles from "./Form.module.scss";
-import { BaseInput } from "../../../../packages/ui-kit/src/components/inputs/base-input/base-input";
+import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
+import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 import Link from "../../../../packages/ui-kit/src/components/link/link";
+
+import styles from "./Form.module.scss";
 
 type SignInFormData = {
   username: string;
@@ -55,64 +56,35 @@ const SignInForm: FC = () => {
     <div className={styles.auth}>
       <FormProvider {...methods}>
         <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
-          <h3 className={styles.form__title}>Вход</h3>
+          <h1 className={styles.form__title}>Вход</h1>
           <div className={styles.form__inputs}>
-            <Controller
+            <BaseInputController
               name="username"
               control={control}
-              rules={{ required: "Это поле должно быть заполнено" }}
-              render={({ field }) => (
-                <BaseInput
-                  label="Логин"
-                  placeholder="Введите логин"
-                  {...field}
-                />
-              )}
+              label="Логин"
+              placeholder="Введите логин"
             />
-            <Controller
+            <PasswordInputController
               name="password"
               control={control}
-              rules={{
-                required: "Это поле должно быть заполнено",
-                validate: (value) => {
-                  if (!value || value.trim() === "") {
-                    return true;
-                  }
-
-                  if (value.length < 8) {
-                    return "Пароль должен содержать минимум 8 символов";
-                  }
-
-                  if (!/[A-Z]/.test(value)) {
-                    return "Пароль должен содержать заглавную букву";
-                  }
-
-                  if (!/[0-9]/.test(value)) {
-                    return "Пароль должен содержать цифру";
-                  }
-
-                  if (!/[~!?@#$%^&*\-(){}><|"'.,:;]/.test(value)) {
-                    return "Пароль должен содержать минимум один из следующих символов: ~!?@#$%^&*_-+()[]{}></|\"'.,:;";
-                  }
-                },
-              }}
-              render={({ field }) => (
-                <BaseInput
-                  {...field}
-                  type="password"
-                  label="Пароль"
-                  placeholder="Введите пароль"
-                />
-              )}
+              label="Пароль"
+              placeholder="Введите пароль"
             />
           </div>
-          <Link
-            text="Создать аккаунт"
-            href={ROUTES.SIGN_UP}
-            className={styles.link__to_signup}
-          />
+          <div className={styles.link__container}>
+            <Link
+              text="Создать аккаунт"
+              href={ROUTES.SIGN_UP}
+              className={styles.link__to_signup}
+            />
+          </div>
           {signInError && <span>{signInError}</span>}
-          <Button type="submit" text="Войти" className={styles.form__btn} />
+          <Button
+            type="submit"
+            size="large"
+            text="Войти"
+            className={styles.form__btn}
+          />
         </form>
       </FormProvider>
     </div>

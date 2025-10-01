@@ -1,11 +1,13 @@
 $bg-main-color: var(--background-main-color);
 $bg-secondary-color: var(--background-secondary-color);
+$btn-color: var(--control-main-color);
 
 .auth {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: $bg-secondary-color;
+  height: 100%;
+  padding-top: 100px;
 }
 
 .auth__wrapper {
@@ -21,8 +23,6 @@ $bg-secondary-color: var(--background-secondary-color);
 .auth__form {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 34.72vw;
   border-radius: 16px;
   background-color: $bg-main-color;
@@ -41,10 +41,26 @@ $bg-secondary-color: var(--background-secondary-color);
   gap: 24px;
 }
 
-.link__to_signup {
+.link__container {
   margin-top: 32px;
+}
+
+.link__to_signup {
+  color: $btn-color;
+  font-weight: bold;
+}
+
+.link__to_signup::after {
+  transform: translateY(-4px);
+  content: "";
+  background: $btn-color;
+  position: absolute;
+  width: 100%;
+  height: 1px;
 }
 
 .form__btn {
   margin-top: 48px;
+  background-color: $btn-color;
+  width: 100%;
 }
