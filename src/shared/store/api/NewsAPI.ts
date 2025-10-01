@@ -16,32 +16,38 @@ export const NewsAPI = createApi({
   }),
   tagTypes: ["News"],
   endpoints: (builder) => ({
-    getManyNews: builder.infiniteQuery<
-      GetManyNewsResponseData,
-      GetManyNewsParams,
-      string
-    >({
-      infiniteQueryOptions: {
-        initialPageParam: "1",
-        getNextPageParam: (lastPage) =>
-          lastPage.meta.hasMore ? lastPage.meta.nextCursor : undefined,
-      },
-      query: (args: GetManyNewsParams & { pageParam?: string }) => ({
+    getManyNews: builder.query<GetManyNewsResponseData, GetManyNewsParams>({
+      query: (args) => ({
         url: ROUTES.NEWS,
         params: {
           size: args.size || 10,
           forLastWeek: args.forLastWeek || false,
-          nextCursor: args.pageParam,
+          nextCursor: args.nextCursor,
         },
       }),
+      merge: (currentCache, newPage) => {
+        if (!currentCache.results) {
+          return newPage;
+        }
+        return {
+          ...newPage,
+          data: [...currentCache.results, ...newPage.results],
+          meta: newPage.meta,
+        };
+      },
+      serializeQueryArgs: ({ endpointName, queryArgs }) => {
+        return {
+          endpointName,
+          size: queryArgs.size,
+          forLastWeek: queryArgs.forLastWeek,
+        };
+      },
+      forceRefetch({ currentArg, previousArg }) {
+        return currentArg?.nextCursor !== previousArg?.nextCursor;
+      },
       providesTags: ["News"],
-      serializeQueryArgs: ({ endpointName, queryArgs }) => ({
-        endpointName,
-        size: queryArgs?.size,
-        forLastWeek: queryArgs?.forLastWeek,
-      }),
     }),
-    getTopNews: builder.query<GetManyNewsResponseData, void>({
+    getTopNews: builder.query<Array<News>, void>({
       query: () => ({
         url: ROUTES.TOP_NEWS,
       }),
@@ -64,7 +70,7 @@ export const NewsAPI = createApi({
 });
 
 export const {
-  useGetManyNewsInfiniteQuery,
+  useGetManyNewsQuery,
   useGetLastNewsIdsQuery,
   useGetOneQuery,
   useGetTopNewsQuery,
