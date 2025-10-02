@@ -1,7 +1,6 @@
 "use client";
 
 import { FC, use } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { useGetOneQuery } from "@/shared/store/api/NewsAPI";
@@ -41,7 +40,7 @@ export const NewsPostPage: FC<NewsPostProps> = ({ params }) => {
           <div className={styles.news__main}>
             <p>{post.description}</p>
             <img
-              src={post.imageUrl || null}
+              src={post.imageUrl || undefined}
               alt={post.title}
               className={styles.img}
             />
