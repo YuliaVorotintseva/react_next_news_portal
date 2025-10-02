@@ -7,9 +7,11 @@
   --control-main-color: #000000;
   --control-hover-color: #6a6a6a;
   --control-pressed-color: #424242;
+  --text-teritary-color: #858585;
 }
 
 body {
+  padding: 20px 5.6vw;
   max-width: 100vw;
   max-height: 100vh;
   background-color: var(--background-secondary-color);

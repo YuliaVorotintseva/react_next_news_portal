@@ -1,0 +1,20 @@
+$bg-main-color: var(--background-main-color);
+$btn-main-color: var(--control-main-color);
+$btn-hover-color: var(--control-hover-color);
+$btn-pressed-color: var(--control-pressed-color);
+
+.btn {
+    position: absolute;
+    top: 0;
+    left: -64px;
+    background-color: $bg-main-color;
+    color: $btn-main-color;
+}
+
+.btn:hover {
+    background-color: $btn-hover-color;
+}
+
+.btn:active {
+    background-color: $btn-pressed-color;
+}

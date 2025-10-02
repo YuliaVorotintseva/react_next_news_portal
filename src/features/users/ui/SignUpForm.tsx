@@ -8,10 +8,9 @@ import { ROUTES } from "@/shared/config/routes";
 import { LocalStorageService } from "@/shared/services/LocalStorageService";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
 import { RequestData } from "@/shared/types/types";
-import { BackIcon } from "@/shared/assets/icons/BackIcon";
 import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
-import IconButton from "../../../../packages/ui-kit/src/components/buttons/icon-button/icon-button";
+import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 
 import styles from "./Form.module.scss";
@@ -58,12 +57,7 @@ const SignUpForm: FC = () => {
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
-        <IconButton
-          size="large"
-          icon={<BackIcon />}
-          className={styles.btn__to_signin}
-          onClick={() => router.push(ROUTES.SIGN_IN)}
-        />
+        <BackButton onClick={() => router.replace(ROUTES.SIGN_IN)} />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Создать аккаунт</h1>

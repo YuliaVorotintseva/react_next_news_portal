@@ -16,22 +16,6 @@ $btn-pressed-color: var(--control-pressed-color);
   position: relative;
 }
 
-.btn__to_signin {
-  position: absolute;
-  top: 0;
-  left: -64px;
-  background-color: $bg-main-color;
-  color: $btn-main-color;
-}
-
-.btn__to_signin:hover {
-  background-color: $btn-hover-color;
-}
-
-.btn__to_signin:active {
-  background-color: $btn-pressed-color;
-}
-
 .auth__form {
   display: flex;
   flex-direction: column;

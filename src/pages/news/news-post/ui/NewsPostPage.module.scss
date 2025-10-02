@@ -1,15 +1,10 @@
 $bg-main-color: var(--background-main-color);
+$text-teritary-color: var(--text-teritary-color);
 
 @mixin flex-column {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.btn__to_news {
-  position: absolute;
-  top: 0;
-  left: 16px;
 }
 
 .news {
@@ -18,12 +13,18 @@ $bg-main-color: var(--background-main-color);
   gap: 24px;
   width: 55.5vw;
   padding: 32px 24px;
+  border-radius: 16px;
   background-color: $bg-main-color;
+  justify-self: center;
 }
 
 .news__header {
   @include flex-column;
   gap: 16px;
+}
+
+.news__header p {
+  color: $text-teritary-color;
 }
 
 .header__info {
@@ -36,4 +37,10 @@ $bg-main-color: var(--background-main-color);
 .news__main {
   @include flex-column;
   gap: 32px;
+}
+
+.img{
+  width: 52vw;
+  height: 500px;
+  border-radius: 16px;
 }
