@@ -29,52 +29,56 @@ export const TopNewsList: FC = () => {
       {isLoading ? (
         <Spinner />
       ) : (
-        <div className={styles.container}>
-          <h2>Популярные новости</h2>
-          <div>
-            {currentNews ? (
-              currentNews.map((news, index) => (
-                <div key={index}>
-                  <div
-                    className={styles.news__item}
-                    onClick={() => router.push(`${ROUTES.NEWS}/${news.id}`)}
-                  >
-                    <div className={styles.item__header}>
-                      <div className={styles.header__title}>
-                        <h3>{news.title}</h3>
+        <div>
+          <div className={styles.container}>
+            <h2>Популярные новости</h2>
+            <div>
+              {currentNews ? (
+                currentNews.map((news, index) => (
+                  <div key={index}>
+                    <div
+                      className={styles.news__item}
+                      onClick={() => router.push(`${ROUTES.NEWS}/${news.id}`)}
+                    >
+                      <div className={styles.item__header}>
+                        <div className={styles.header__title}>
+                          <h3>{news.title}</h3>
+                        </div>
+                        <span>{getFormattedDate(news.createdAt)}</span>
                       </div>
-                      <span>{getFormattedDate(news.createdAt)}</span>
+                      <div className={styles.item__description}>
+                        <p>{news.shortDescription}</p>
+                      </div>
                     </div>
-                    <div className={styles.item__description}>
-                      <p>{news.shortDescription}</p>
-                    </div>
+                    <Divider />
                   </div>
-                  <Divider />
+                ))
+              ) : (
+                <div className={styles.info}>
+                  <span>Новости не найдены</span>
                 </div>
-              ))
+              )}
+            </div>
+            {currentNews.length < 10 ? (
+              <Button
+                variant="secondary"
+                size="large"
+                text="Показать еще"
+                onClick={() =>
+                  setCurrentNews(currentNews.concat(posts.slice(5)))
+                }
+                className={styles.btn}
+              />
             ) : (
-              <div className={styles.info}>
-                <span>Новости не найдены</span>
-              </div>
+              <Button
+                variant="secondary"
+                size="large"
+                text="Скрыть"
+                onClick={() => setCurrentNews(posts.slice(0, 5))}
+                className={styles.btn}
+              />
             )}
           </div>
-          {currentNews.length < 10 ? (
-            <Button
-              variant="secondary"
-              size="large"
-              text="Показать еще"
-              onClick={() => setCurrentNews(currentNews.concat(posts.slice(5)))}
-              className={styles.btn}
-            />
-          ) : (
-            <Button
-              variant="secondary"
-              size="large"
-              text="Скрыть"
-              onClick={() => setCurrentNews(posts.slice(0, 5))}
-              className={styles.btn}
-            />
-          )}
         </div>
       )}
     </>
