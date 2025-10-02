@@ -44,6 +44,7 @@ const SignUpForm: FC = () => {
         throw new Error("Регистрация не выполнена");
       }
 
+      LocalStorageService.setUsername(input.username);
       LocalStorageService.setAccessToken(data.accessToken);
       LocalStorageService.setRefreshToken(data.refreshToken);
 

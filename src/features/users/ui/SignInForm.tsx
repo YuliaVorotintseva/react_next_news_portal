@@ -42,6 +42,7 @@ const SignInForm: FC = () => {
         throw new Error("Авторизация не выполнена");
       }
 
+      LocalStorageService.setUsername(input.username);
       LocalStorageService.setAccessToken(data?.accessToken);
       LocalStorageService.setRefreshToken(data?.refreshToken);
 
