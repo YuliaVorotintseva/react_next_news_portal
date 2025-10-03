@@ -33,7 +33,6 @@ $btn-pressed-color: var(--control-pressed-color);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   gap: 24px;
 }
 
@@ -63,4 +62,11 @@ $btn-pressed-color: var(--control-pressed-color);
 
 .form__btn:hover {
   background-color: $btn-hover-color !important;
+}
+
+.update__field {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
 }
