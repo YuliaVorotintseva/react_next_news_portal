@@ -25,6 +25,12 @@
       "helpers/*": ["./packages/ui-kit/src/helpers/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/app/(userdata)/users/me/page.tss"
+  ],
   "exclude": ["node_modules", "packages/ui-kit"]
 }
