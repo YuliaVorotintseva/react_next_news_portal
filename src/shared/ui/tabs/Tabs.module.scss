@@ -1,0 +1,20 @@
+$bg-default-color: var(--background-main-color);
+$bg-active-color: var(--control-main-color);
+
+.tabs__btns {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tabs__btn {
+    background-color: $bg-default-color;
+    color: $bg-active-color;
+    padding: 8px 16px;
+    border-radius: 40px;
+}
+
+.active {
+    background-color: $bg-active-color;
+    color: $bg-default-color;
+}
