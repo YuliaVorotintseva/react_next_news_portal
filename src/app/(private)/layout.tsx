@@ -8,13 +8,13 @@ type PrivateLayoutProps = {
   children: ReactNode;
 };
 
-export const PrivateLayout: FC<PrivateLayoutProps> = ({ children }) => (
+const PrivateLayout: FC<PrivateLayoutProps> = ({ children }) => (
   <>
     <div className="info">
       <LogoIcon />
       <UserInfo />
     </div>
-    <div className="container">{children}</div>
+    <div className="container__private">{children}</div>
   </>
 );
 

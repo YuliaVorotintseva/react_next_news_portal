@@ -54,3 +54,8 @@ export interface GetManyNewsResponseData {
 export interface GetLastNewsResponseData {
   ids: string[];
 }
+
+export interface NewsListContextType {
+  forLastWeek: boolean;
+  setForLastWeek: (value: boolean) => void;
+}

@@ -2,9 +2,9 @@
 
 import { FC, useEffect, useState } from "react";
 
+import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
-import { TopNewsList } from "@/features/news/ui/TopNewsList";
 import { ROUTES } from "@/shared/config/routes";
 import { News } from "@/shared/types/types";
 import Link from "components/link/link";
@@ -12,9 +12,10 @@ import Link from "components/link/link";
 import styles from "./NewsListPage.module.scss";
 
 export const NewsListPage: FC = () => {
+  const { forLastWeek } = useNewsList();
   const { data, isFetching, refetch } = useGetManyNewsQuery({
     size: 10,
-    forLastWeek: true,
+    forLastWeek,
   });
   const [currentNews, setCurrentNews] = useState<News[]>([]);
 
@@ -41,43 +42,41 @@ export const NewsListPage: FC = () => {
       setCurrentNews(currentNews.concat(data.results));
   }, [data]);
 
+  useEffect(() => {
+    data && data.results && setCurrentNews(data.results);
+  }, [forLastWeek]);
+
   return (
-    <div className={styles.news__container}>
-      <div className={styles.news__list}>
-        {currentNews.length !== 0 ? (
-          currentNews.map((news, index) => (
-            <div key={index} className={styles.news__item_short}>
-              <div className={styles.news__header}>
-                <div className={styles.header__info}>
-                  <div className={styles.header__title}>
-                    <h3>{news?.title}</h3>
-                  </div>
-                  <p>{getFormattedDate(news?.createdAt)}</p>
+    <div className={styles.news__list}>
+      {currentNews.length !== 0 ? (
+        currentNews.map((news, index) => (
+          <div key={index} className={styles.news__item_short}>
+            <div className={styles.news__header}>
+              <div className={styles.header__info}>
+                <div className={styles.header__title}>
+                  <h3>{news?.title}</h3>
                 </div>
-                <div className={styles.header__description}>
-                  <p>{news?.shortDescription}</p>
-                  <Link
-                    text="Читать больше"
-                    href={`${ROUTES.NEWS}/${news.id}`}
-                  />
-                </div>
+                <p>{getFormattedDate(news?.createdAt)}</p>
               </div>
-              <img src={news.imageUrl || undefined} alt={news.title} />
+              <div className={styles.header__description}>
+                <p>{news?.shortDescription}</p>
+                <Link text="Читать больше" href={`${ROUTES.NEWS}/${news.id}`} />
+              </div>
             </div>
-          ))
-        ) : (
-          <div className={styles.info}>
-            <span>Новости не найдены</span>
+            <img src={news.imageUrl || undefined} alt={news.title} />
           </div>
-        )}
+        ))
+      ) : (
+        <div className={styles.info}>
+          <span>Новости не найдены</span>
+        </div>
+      )}
 
-        {isFetching && <div>Загрузка дополнительных новостей...</div>}
+      {isFetching && <div>Загрузка дополнительных новостей...</div>}
 
-        {!data?.meta.hasMore && currentNews.length > 0 && (
-          <div>Все новости загружены</div>
-        )}
-      </div>
-      <TopNewsList />
+      {!data?.meta.hasMore && currentNews.length > 0 && (
+        <div>Все новости загружены</div>
+      )}
     </div>
   );
 };
