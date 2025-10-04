@@ -67,7 +67,7 @@ export const TopNewsList: FC = () => {
                 onClick={() =>
                   setCurrentNews(currentNews.concat(posts.slice(5)))
                 }
-                className={styles.btn}
+                style={{ width: "100%" }}
               />
             ) : (
               <Button
@@ -75,7 +75,7 @@ export const TopNewsList: FC = () => {
                 size="large"
                 text="Скрыть"
                 onClick={() => setCurrentNews(posts.slice(0, 5))}
-                className={styles.btn}
+                style={{ width: "100%" }}
               />
             )}
           </div>

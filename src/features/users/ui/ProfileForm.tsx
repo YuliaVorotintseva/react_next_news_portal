@@ -82,7 +82,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                       text="Изменить"
                       variant="primary"
                       type="submit"
-                      style={{ height: 46 }}
+                      style={{ height: 46, backgroundColor: "#000000" }}
                     />
                   </div>
                 )}
