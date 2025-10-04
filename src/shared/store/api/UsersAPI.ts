@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
+import { LocalStorageService } from "@/shared/services/LocalStorageService";
 import { UpdateUserRequestData, User } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
 import { ENV } from "@/shared/config/env";
@@ -8,6 +9,15 @@ export const UsersAPI = createApi({
   reducerPath: "usersApi",
   baseQuery: fetchBaseQuery({
     baseUrl: ENV.apiUrl,
+    prepareHeaders: (headers) => {
+      const accessToken = LocalStorageService.getAccessToken();
+
+      if (accessToken != null) {
+        headers.set("Authorization", `Bearer ${accessToken}`);
+      }
+
+      return headers;
+    },
   }),
   tagTypes: ["User"],
   endpoints: (builder) => ({

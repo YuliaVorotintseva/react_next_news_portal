@@ -8,11 +8,21 @@ import {
 } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
 import { ENV } from "@/shared/config/env";
+import { LocalStorageService } from "@/shared/services/LocalStorageService";
 
 export const NewsAPI = createApi({
   reducerPath: "newsApi",
   baseQuery: fetchBaseQuery({
     baseUrl: ENV.apiUrl,
+    prepareHeaders: (headers) => {
+      const accessToken = LocalStorageService.getAccessToken();
+
+      if (accessToken != null) {
+        headers.set("Authorization", `Bearer ${accessToken}`);
+      }
+
+      return headers;
+    },
   }),
   tagTypes: ["News"],
   endpoints: (builder) => ({

@@ -2,9 +2,8 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ROUTES } from "@/shared/config/routes";
-import Spinner from "components/spinner/spinner";
 
+import { ROUTES } from "@/shared/config/routes";
 import { LocalStorageService } from "@/shared/services/LocalStorageService";
 
 const Home = () => {
@@ -19,7 +18,7 @@ const Home = () => {
     }
   }, [router]);
 
-  return <Spinner />;
+  return <></>;
 };
 
 export default Home;
