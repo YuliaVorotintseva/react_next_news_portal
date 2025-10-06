@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import {
   LocalStorageService,
@@ -11,21 +11,17 @@ import {
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { UserUpdateRequestDTO } from "@/shared/types/src";
+import { ProfileFormData, ProfileFormResolver } from "./form-resolver";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
-import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
+import { BaseInput } from "components/inputs/base-input/base-input";
+import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "components/buttons/button/button";
 
 import styles from "./Form.module.scss";
 
 type ProfileFormProps = {
   onClick: () => void;
-};
-
-type ProfileFormData = {
-  username: string;
-  password: string;
 };
 
 export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
@@ -40,12 +36,13 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
       username: LocalStorageService.get(LocalStorageServiceKeys.USERNAME),
       password: "",
     },
+    resolver: ProfileFormResolver,
     mode: "onBlur",
   });
   const {
     control,
     handleSubmit,
-    formState: { dirtyFields },
+    formState: { dirtyFields, errors },
   } = methods;
 
   const onSubmit = async (input: UserUpdateRequestDTO) => {
@@ -75,11 +72,21 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
             <h1 className={styles.form__title}>Личные данные</h1>
             <div className={styles.form__inputs}>
               <div className={styles.update__field}>
-                <BaseInputController
+                <Controller
                   name="username"
                   control={control}
-                  label="Логин"
-                  placeholder="Введите логин"
+                  render={({ field }) => (
+                    <>
+                      <BaseInput
+                        {...field}
+                        label={"Логин"}
+                        placeholder={"Введите логин"}
+                      />
+                      {errors.usermame && (
+                        <span>{errors.usermame.message}</span>
+                      )}
+                    </>
+                  )}
                 />
                 {dirtyFields.username && (
                   <div>
@@ -94,11 +101,21 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 )}
               </div>
               <div className={styles.update__field}>
-                <PasswordInputController
+                <Controller
                   name="password"
                   control={control}
-                  label="Пароль"
-                  placeholder="Введите пароль"
+                  render={({ field }) => (
+                    <>
+                      <InputPassword
+                        {...field}
+                        label={"Пароль"}
+                        placeholder={"Введите пароль"}
+                      />
+                      {errors.password && (
+                        <span>{errors.password.message}</span>
+                      )}
+                    </>
+                  )}
                 />
                 <div>
                   <Button

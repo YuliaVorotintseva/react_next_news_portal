@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
 import {
@@ -11,18 +11,13 @@ import {
 } from "@/shared/services/LocalStorageService";
 import { SignUpRequestDTO } from "@/shared/types/src";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
-import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
-import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
+import { SignUpFormData, SignUpFormResolver } from "./form-resolver";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
+import { BaseInput } from "components/inputs/base-input/base-input";
+import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 
 import styles from "./Form.module.scss";
-
-type SignUpFormData = {
-  username: string;
-  password: string;
-  confirm: string;
-};
 
 const SignUpForm: FC = () => {
   const [signUpError, setSignUpError] = useState<string | null>(null);
@@ -34,9 +29,14 @@ const SignUpForm: FC = () => {
       password: "",
       confirm: "",
     },
+    resolver: SignUpFormResolver,
     mode: "onBlur",
   });
-  const { control, handleSubmit } = methods;
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = methods;
 
   const onSubmit = async (input: SignUpRequestDTO & { confirm: string }) => {
     try {
@@ -72,23 +72,47 @@ const SignUpForm: FC = () => {
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Создать аккаунт</h1>
             <div className={styles.form__inputs}>
-              <BaseInputController
+              <Controller
                 name="username"
                 control={control}
-                label="Логин"
-                placeholder="Введите логин"
+                render={({ field }) => (
+                  <>
+                    <BaseInput
+                      {...field}
+                      label={"Логин"}
+                      placeholder={"Введите логин"}
+                    />
+                    {errors.username && <span>{errors.username.message}</span>}
+                  </>
+                )}
               />
-              <PasswordInputController
+              <Controller
                 name="password"
                 control={control}
-                label="Пароль"
-                placeholder="Введите пароль"
+                render={({ field }) => (
+                  <>
+                    <InputPassword
+                      {...field}
+                      label={"Пароль"}
+                      placeholder={"Введите пароль"}
+                    />
+                    {errors.password && <span>{errors.password.message}</span>}
+                  </>
+                )}
               />
-              <PasswordInputController
+              <Controller
                 name="confirm"
                 control={control}
-                label="Подтвердить пароль"
-                placeholder="Введите пароль еще раз"
+                render={({ field }) => (
+                  <>
+                    <InputPassword
+                      {...field}
+                      label={"Подтвердить пароль"}
+                      placeholder={"Введите пароль еще раз"}
+                    />
+                    {errors.confirm && <span>{errors.confirm.message}</span>}
+                  </>
+                )}
               />
             </div>
             {signUpError && <span>{signUpError}</span>}

@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import {
   useGetMeQuery,
@@ -18,16 +18,14 @@ import {
 } from "@/shared/types/src";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
+import {
+  UpdatePasswordFormData,
+  UpdatePasswordFormResolver,
+} from "./form-resolver";
+import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "components/buttons/button/button";
 
 import styles from "./Form.module.scss";
-
-type UpdatePasswordFormData = {
-  currentPassword: string;
-  newPassword: string;
-  confirmNewPassword: string;
-};
 
 export const UpdatePasswordForm: FC = () => {
   const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
@@ -42,9 +40,14 @@ export const UpdatePasswordForm: FC = () => {
       newPassword: "",
       confirmNewPassword: "",
     },
+    resolver: UpdatePasswordFormResolver,
     mode: "onBlur",
   });
-  const { control, handleSubmit } = methods;
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = methods;
 
   const onSubmit = async (
     input: UserUpdatePasswordDTO & { confirmNewPassword: string },
@@ -84,23 +87,53 @@ export const UpdatePasswordForm: FC = () => {
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Пароль</h1>
             <div className={styles.form__inputs}>
-              <PasswordInputController
+              <Controller
                 name="currentPassword"
                 control={control}
-                label="Текущий пароль"
-                placeholder="Введите текущий пароль"
+                render={({ field }) => (
+                  <>
+                    <InputPassword
+                      {...field}
+                      label={"Текущий пароль"}
+                      placeholder={"Введите текущий пароль"}
+                    />
+                    {errors.currentPassword && (
+                      <span>{errors.currentPassword.message}</span>
+                    )}
+                  </>
+                )}
               />
-              <PasswordInputController
+              <Controller
                 name="newPassword"
                 control={control}
-                label="Новый пароль"
-                placeholder="Введите новый пароль"
+                render={({ field }) => (
+                  <>
+                    <InputPassword
+                      {...field}
+                      label={"Новый пароль"}
+                      placeholder={"Введите новый пароль"}
+                    />
+                    {errors.newPassword && (
+                      <span>{errors.newPassword.message}</span>
+                    )}
+                  </>
+                )}
               />
-              <PasswordInputController
+              <Controller
                 name="confirmNewPassword"
                 control={control}
-                label="Подтвердите новый пароль"
-                placeholder="Введите новый пароль еще раз"
+                render={({ field }) => (
+                  <>
+                    <InputPassword
+                      {...field}
+                      label={"Подтвердите новый пароль"}
+                      placeholder={"Введите новый пароль еще раз"}
+                    />
+                    {errors.confirmNewPassword && (
+                      <span>{errors.confirmNewPassword.message}</span>
+                    )}
+                  </>
+                )}
               />
             </div>
             {updatePasswordError && <span>{updatePasswordError}</span>}

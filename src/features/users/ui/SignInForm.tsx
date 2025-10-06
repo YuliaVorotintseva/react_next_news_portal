@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
 import {
@@ -11,30 +11,31 @@ import {
 } from "@/shared/services/LocalStorageService";
 import { SignInRequestDTO } from "@/shared/types/src";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
-import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
-import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
+import { BaseInput } from "components/inputs/base-input/base-input";
+import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 import Link from "../../../../packages/ui-kit/src/components/link/link";
 
 import styles from "./Form.module.scss";
-
-type SignInFormData = {
-  username: string;
-  password: string;
-};
+import { ProfileFormData, ProfileFormResolver } from "./form-resolver";
 
 const SignInForm: FC = () => {
   const [signInError, setSignInError] = useState<string | null>(null);
   const router = useRouter();
   const [signIn] = useSignInMutation();
-  const methods = useForm<SignInFormData>({
+  const methods = useForm<ProfileFormData>({
     defaultValues: {
       username: "",
       password: "",
     },
+    resolver: ProfileFormResolver,
     mode: "onBlur",
   });
-  const { control, handleSubmit } = methods;
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = methods;
 
   const onSubmit = async (input: SignInRequestDTO) => {
     try {
@@ -68,17 +69,33 @@ const SignInForm: FC = () => {
         <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
           <h1 className={styles.form__title}>Вход</h1>
           <div className={styles.form__inputs}>
-            <BaseInputController
+            <Controller
               name="username"
               control={control}
-              label="Логин"
-              placeholder="Введите логин"
+              render={({ field }) => (
+                <>
+                  <BaseInput
+                    {...field}
+                    label={"Логин"}
+                    placeholder={"Введите логин"}
+                  />
+                  {errors.usermame && <span>{errors.usermame.message}</span>}
+                </>
+              )}
             />
-            <PasswordInputController
+            <Controller
               name="password"
               control={control}
-              label="Пароль"
-              placeholder="Введите пароль"
+              render={({ field }) => (
+                <>
+                  <InputPassword
+                    {...field}
+                    label={"Пароль"}
+                    placeholder={"Введите пароль"}
+                  />
+                  {errors.password && <span>{errors.password.message}</span>}
+                </>
+              )}
             />
           </div>
           <div className={styles.link__container}>
