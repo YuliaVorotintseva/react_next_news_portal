@@ -13,6 +13,7 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import Button from "components/buttons/button/button";
@@ -29,6 +30,7 @@ export const UpdatePasswordForm: FC = () => {
   const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
     null,
   );
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
   const router = useRouter();
   const { data: user } = useGetMeQuery();
   const [updateProfile] = useUpdateProfileMutation();
@@ -65,6 +67,7 @@ export const UpdatePasswordForm: FC = () => {
       }
 
       LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
+      setIsOpenAlert(true);
     } catch (error: unknown) {
       console.log(error);
       setUpdatePasswordError(errorMessage);
@@ -108,6 +111,13 @@ export const UpdatePasswordForm: FC = () => {
           </form>
         </FormProvider>
       </div>
+      {isOpenAlert && (
+        <Alert
+          text="Пароль изменен"
+          isSuccess={true}
+          onClick={() => setIsOpenAlert(false)}
+        />
+      )}
     </div>
   );
 };

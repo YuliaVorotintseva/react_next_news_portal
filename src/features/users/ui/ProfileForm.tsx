@@ -9,6 +9,7 @@ import {
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
+import { Alert } from "@/shared/ui/alerts/Alert";
 import { UpdateUserRequestData } from "@/shared/types/types";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
@@ -31,6 +32,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const [updateProfileError, setUpdateProfileError] = useState<string | null>(
     null,
   );
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
   const router = useRouter();
   const [updateProfile] = useUpdateProfileMutation();
   const methods = useForm<ProfileFormData>({
@@ -57,6 +59,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
       }
 
       LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
+      setIsOpenAlert(true);
     } catch (error: unknown) {
       console.log(error);
       setUpdateProfileError(errorMessage);
@@ -112,6 +115,13 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
           </form>
         </FormProvider>
       </div>
+      {isOpenAlert && (
+        <Alert
+          text="Логин изменен"
+          isSuccess={true}
+          onClick={() => setIsOpenAlert(false)}
+        />
+      )}
     </div>
   );
 };
