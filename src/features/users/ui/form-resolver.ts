@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
+
 const baseSchema = z.string().min(1, "Это поле должно быть заполнено");
 
 const passwordSchema = z
@@ -21,7 +26,7 @@ const signUpFormSchema = z.object({
 });
 
 const profileFormSchema = z.object({
-  usermame: baseSchema,
+  username: baseSchema,
   password: passwordSchema,
 });
 
@@ -38,3 +43,25 @@ export type UpdatePasswordFormData = z.infer<typeof updatePasswordFormSchema>;
 export const SignUpFormResolver = zodResolver(signUpFormSchema);
 export const ProfileFormResolver = zodResolver(profileFormSchema);
 export const UpdatePasswordFormResolver = zodResolver(updatePasswordFormSchema);
+
+export const defaultSignInValues: ProfileFormData = {
+  username: "",
+  password: "",
+};
+
+export const defaultSignUpValues = {
+  username: "",
+  password: "",
+  confirm: "",
+};
+
+export const defaultProfileValues = {
+  username: LocalStorageService.get(LocalStorageServiceKeys.USERNAME),
+  password: "",
+};
+
+export const defaultUpdatePasswordValues = {
+  currentPassword: "",
+  newPassword: "",
+  confirmNewPassword: "",
+};

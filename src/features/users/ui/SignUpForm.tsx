@@ -11,7 +11,11 @@ import {
 } from "@/shared/services/LocalStorageService";
 import { SignUpRequestDTO } from "@/shared/types/src";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
-import { SignUpFormData, SignUpFormResolver } from "./form-resolver";
+import {
+  defaultSignUpValues,
+  SignUpFormData,
+  SignUpFormResolver,
+} from "./form-resolver";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { BaseInput } from "components/inputs/base-input/base-input";
 import { InputPassword } from "components/inputs/input-password/input-password";
@@ -24,11 +28,7 @@ const SignUpForm: FC = () => {
   const router = useRouter();
   const [signUp] = useSignUpMutation();
   const methods = useForm<SignUpFormData>({
-    defaultValues: {
-      username: "",
-      password: "",
-      confirm: "",
-    },
+    defaultValues: defaultSignUpValues,
     resolver: SignUpFormResolver,
     mode: "onBlur",
   });

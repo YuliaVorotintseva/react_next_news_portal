@@ -17,17 +17,18 @@ import Button from "../../../../packages/ui-kit/src/components/buttons/button/bu
 import Link from "../../../../packages/ui-kit/src/components/link/link";
 
 import styles from "./Form.module.scss";
-import { ProfileFormData, ProfileFormResolver } from "./form-resolver";
+import {
+  defaultSignInValues,
+  ProfileFormData,
+  ProfileFormResolver,
+} from "./form-resolver";
 
 const SignInForm: FC = () => {
   const [signInError, setSignInError] = useState<string | null>(null);
   const router = useRouter();
   const [signIn] = useSignInMutation();
   const methods = useForm<ProfileFormData>({
-    defaultValues: {
-      username: "",
-      password: "",
-    },
+    defaultValues: defaultSignInValues,
     resolver: ProfileFormResolver,
     mode: "onBlur",
   });

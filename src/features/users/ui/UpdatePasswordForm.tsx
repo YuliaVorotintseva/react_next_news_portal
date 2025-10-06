@@ -19,6 +19,7 @@ import {
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import {
+  defaultUpdatePasswordValues,
   UpdatePasswordFormData,
   UpdatePasswordFormResolver,
 } from "./form-resolver";
@@ -36,10 +37,7 @@ export const UpdatePasswordForm: FC = () => {
   const { data: user } = useGetMeQuery();
   const [updateProfile] = useUpdateProfileMutation();
   const methods = useForm<UpdatePasswordFormData>({
-    defaultValues: {
-      newPassword: "",
-      confirmNewPassword: "",
-    },
+    defaultValues: defaultUpdatePasswordValues,
     resolver: UpdatePasswordFormResolver,
     mode: "onBlur",
   });

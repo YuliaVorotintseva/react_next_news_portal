@@ -11,7 +11,11 @@ import {
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { UserUpdateRequestDTO } from "@/shared/types/src";
-import { ProfileFormData, ProfileFormResolver } from "./form-resolver";
+import {
+  defaultProfileValues,
+  ProfileFormData,
+  ProfileFormResolver,
+} from "./form-resolver";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { BaseInput } from "components/inputs/base-input/base-input";
@@ -32,10 +36,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const router = useRouter();
   const [updateProfile] = useUpdateProfileMutation();
   const methods = useForm<ProfileFormData>({
-    defaultValues: {
-      username: LocalStorageService.get(LocalStorageServiceKeys.USERNAME),
-      password: "",
-    },
+    defaultValues: defaultProfileValues,
     resolver: ProfileFormResolver,
     mode: "onBlur",
   });
