@@ -4,9 +4,13 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
-import { UpdateUserRequestData, User } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
 import { ENV } from "@/shared/config/env";
+import {
+  UserGetInfoResponseDTO,
+  UserUpdateRequestDTO,
+  UserUpdateResponseDTO,
+} from "@/shared/types/src";
 
 export const UsersAPI = createApi({
   reducerPath: "usersApi",
@@ -26,13 +30,16 @@ export const UsersAPI = createApi({
   }),
   tagTypes: ["User"],
   endpoints: (builder) => ({
-    getMe: builder.query<User, void>({
+    getMe: builder.query<UserGetInfoResponseDTO, void>({
       query: () => ({
         url: ROUTES.ME,
       }),
       providesTags: ["User"],
     }),
-    updateProfile: builder.mutation<User, UpdateUserRequestData>({
+    updateProfile: builder.mutation<
+      UserUpdateResponseDTO,
+      UserUpdateRequestDTO
+    >({
       query: (userData) => ({
         url: ROUTES.USERS,
         method: "PATCH",

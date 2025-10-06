@@ -5,8 +5,8 @@ import { FC, useEffect, useState } from "react";
 import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
+import { GetNewsResponseDTO } from "@/shared/types/src";
 import { ROUTES } from "@/shared/config/routes";
-import { News } from "@/shared/types/types";
 import Link from "components/link/link";
 
 import styles from "./NewsListPage.module.scss";
@@ -17,7 +17,7 @@ export const NewsListPage: FC = () => {
     size: 10,
     forLastWeek,
   });
-  const [currentNews, setCurrentNews] = useState<News[]>([]);
+  const [currentNews, setCurrentNews] = useState<GetNewsResponseDTO[]>([]);
 
   useEffect(() => {
     const handleScroll = async () => {
@@ -56,7 +56,7 @@ export const NewsListPage: FC = () => {
                 <div className={styles.header__title}>
                   <h3>{news?.title}</h3>
                 </div>
-                <p>{getFormattedDate(news?.createdAt)}</p>
+                <p>{getFormattedDate(news?.createdAt.toString())}</p>
               </div>
               <div className={styles.header__description}>
                 <p>{news?.shortDescription}</p>

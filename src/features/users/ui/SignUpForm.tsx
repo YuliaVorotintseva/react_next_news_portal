@@ -9,8 +9,8 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import { SignUpRequestDTO } from "@/shared/types/src";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
-import { RequestData } from "@/shared/types/types";
 import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
@@ -38,7 +38,7 @@ const SignUpForm: FC = () => {
   });
   const { control, handleSubmit } = methods;
 
-  const onSubmit = async (input: RequestData & { confirm: string }) => {
+  const onSubmit = async (input: SignUpRequestDTO & { confirm: string }) => {
     try {
       setSignUpError(null);
 

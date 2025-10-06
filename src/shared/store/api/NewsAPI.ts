@@ -1,17 +1,18 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import {
-  GetLastNewsResponseData,
-  GetManyNewsParams,
-  GetManyNewsResponseData,
-  News,
-} from "@/shared/types/types";
+import { GetManyNewsParams } from "@/shared/types/types";
 import { ROUTES } from "@/shared/config/routes";
 import { ENV } from "@/shared/config/env";
 import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import {
+  NewsGetLastResponseDTO,
+  NewsGetManyResponseDTO,
+  NewsGetOneResponseDTO,
+  NewsGetTopResponseDTO,
+} from "@/shared/types/src";
 
 export const NewsAPI = createApi({
   reducerPath: "newsApi",
@@ -31,7 +32,7 @@ export const NewsAPI = createApi({
   }),
   tagTypes: ["News"],
   endpoints: (builder) => ({
-    getManyNews: builder.query<GetManyNewsResponseData, GetManyNewsParams>({
+    getManyNews: builder.query<NewsGetManyResponseDTO, GetManyNewsParams>({
       query: (args) => ({
         url: ROUTES.NEWS,
         params: {
@@ -62,20 +63,18 @@ export const NewsAPI = createApi({
       },
       providesTags: ["News"],
     }),
-    getTopNews: builder.query<Array<News>, void>({
+    getTopNews: builder.query<Array<NewsGetTopResponseDTO>, void>({
       query: () => ({
         url: ROUTES.TOP_NEWS,
       }),
     }),
-    getLastNewsIds: builder.query<GetLastNewsResponseData, { amount?: number }>(
-      {
-        query: ({ amount = 10 }) => ({
-          url: ROUTES.TOP_NEWS_IDS,
-          params: { amount },
-        }),
-      },
-    ),
-    getOne: builder.query<News, { id: string }>({
+    getLastNewsIds: builder.query<NewsGetLastResponseDTO, { amount?: number }>({
+      query: ({ amount = 10 }) => ({
+        url: ROUTES.TOP_NEWS_IDS,
+        params: { amount },
+      }),
+    }),
+    getOne: builder.query<NewsGetOneResponseDTO, { id: string }>({
       query: ({ id }) => ({
         url: `${ROUTES.NEWS}/${id}`,
       }),

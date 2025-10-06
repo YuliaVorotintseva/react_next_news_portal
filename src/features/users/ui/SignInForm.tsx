@@ -9,8 +9,8 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import { SignInRequestDTO } from "@/shared/types/src";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
-import { RequestData } from "@/shared/types/types";
 import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
@@ -36,7 +36,7 @@ const SignInForm: FC = () => {
   });
   const { control, handleSubmit } = methods;
 
-  const onSubmit = async (input: RequestData) => {
+  const onSubmit = async (input: SignInRequestDTO) => {
     try {
       setSignInError(null);
 

@@ -10,7 +10,7 @@ import {
 } from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
-import { UpdateUserRequestData } from "@/shared/types/types";
+import { UserUpdateRequestDTO } from "@/shared/types/src";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
@@ -48,7 +48,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
     formState: { dirtyFields },
   } = methods;
 
-  const onSubmit = async (input: UpdateUserRequestData) => {
+  const onSubmit = async (input: UserUpdateRequestDTO) => {
     let errorMessage = "Авторизация не выполнена";
     try {
       const { data } = await updateProfile(input);

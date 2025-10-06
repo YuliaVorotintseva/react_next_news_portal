@@ -8,11 +8,14 @@ import {
   useGetMeQuery,
   useUpdateProfileMutation,
 } from "@/shared/store/api/UsersAPI";
-import { UpdateUserRequestData } from "@/shared/types/types";
 import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import {
+  UserUpdatePasswordDTO,
+  UserUpdateRequestDTO,
+} from "@/shared/types/src";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
@@ -43,7 +46,9 @@ export const UpdatePasswordForm: FC = () => {
   });
   const { control, handleSubmit } = methods;
 
-  const onSubmit = async (input: UpdatePasswordFormData) => {
+  const onSubmit = async (
+    input: UserUpdatePasswordDTO & { confirmNewPassword: string },
+  ) => {
     let errorMessage = "Не удалось обновить пароль";
     try {
       setUpdatePasswordError(null);
@@ -53,12 +58,9 @@ export const UpdatePasswordForm: FC = () => {
         throw new Error(errorMessage);
       }
 
-      const updateData: UpdateUserRequestData = {
+      const updateData: UserUpdateRequestDTO = {
         username: user?.username,
-        passwordData: {
-          password: input.currentPassword,
-          newPassword: input.newPassword,
-        },
+        passwordData: input,
       };
 
       const { data } = await updateProfile(updateData);
