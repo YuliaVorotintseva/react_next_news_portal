@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
-import { LocalStorageService } from "@/shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
 import { RequestData } from "@/shared/types/types";
 import { BaseInputController } from "@/shared/ui/controllers/BaseInputController/BaseInputController";
@@ -44,9 +47,15 @@ const SignUpForm: FC = () => {
         throw new Error("Регистрация не выполнена");
       }
 
-      LocalStorageService.setUsername(input.username);
-      LocalStorageService.setAccessToken(data.accessToken);
-      LocalStorageService.setRefreshToken(data.refreshToken);
+      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, input.username);
+      LocalStorageService.set(
+        LocalStorageServiceKeys.ACCESS_TOKEN,
+        data?.accessToken,
+      );
+      LocalStorageService.set(
+        LocalStorageServiceKeys.REFRESH_TOKEN,
+        data?.refreshToken,
+      );
 
       router.replace(ROUTES.NEWS);
     } catch (error: unknown) {

@@ -1,13 +1,15 @@
+export const LocalStorageServiceKeys = {
+  ACCESS_TOKEN: "accessToken",
+  REFRESH_TOKEN: "refreshToken",
+  USERNAME: "username",
+};
+
+export type LocalStorageServiceKeysType =
+  (typeof LocalStorageServiceKeys)[keyof typeof LocalStorageServiceKeys];
+
 export const LocalStorageService = {
-  setAccessToken: (accessToken: string) =>
-    localStorage.setItem("accessToken", accessToken),
-  getAccessToken: () => localStorage.getItem("accessToken"),
-  deleteAccessToken: () => localStorage.removeItem("accessToken"),
-  setRefreshToken: (refreshToken: string) =>
-    localStorage.setItem("refreshToken", refreshToken),
-  getRefreshToken: () => localStorage.getItem("refreshToken"),
-  deleteRefreshToken: () => localStorage.removeItem("refreshToken"),
-  setUsername: (username: string) => localStorage.setItem("username", username),
-  getUsername: () => localStorage.getItem("username"),
-  deleteUsername: () => localStorage.removeItem("username"),
+  get: (key: LocalStorageServiceKeysType) => localStorage.getItem(key),
+  set: (key: LocalStorageServiceKeysType, value: string) =>
+    localStorage.setItem(key, value),
+  remove: (key: LocalStorageServiceKeysType) => localStorage.removeItem(key),
 };

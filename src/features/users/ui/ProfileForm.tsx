@@ -4,7 +4,10 @@ import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 
-import { LocalStorageService } from "@/shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
 import { UpdateUserRequestData } from "@/shared/types/types";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
@@ -32,7 +35,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const [updateProfile] = useUpdateProfileMutation();
   const methods = useForm<ProfileFormData>({
     defaultValues: {
-      username: LocalStorageService.getUsername(),
+      username: LocalStorageService.get(LocalStorageServiceKeys.USERNAME),
       password: "",
     },
     mode: "onBlur",
@@ -53,7 +56,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
         throw new Error(errorMessage);
       }
 
-      LocalStorageService.setUsername(data.username);
+      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
     } catch (error: unknown) {
       console.log(error);
       setUpdateProfileError(errorMessage);

@@ -9,7 +9,10 @@ import {
   useUpdateProfileMutation,
 } from "@/shared/store/api/UsersAPI";
 import { UpdateUserRequestData } from "@/shared/types/types";
-import { LocalStorageService } from "@/shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { PasswordInputController } from "@/shared/ui/controllers/PasswordInputController/PasswordInputController";
 import Button from "components/buttons/button/button";
@@ -61,7 +64,7 @@ export const UpdatePasswordForm: FC = () => {
         throw new Error(errorMessage);
       }
 
-      LocalStorageService.setUsername(data.username);
+      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
     } catch (error: unknown) {
       console.log(error);
       setUpdatePasswordError(errorMessage);

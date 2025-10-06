@@ -4,13 +4,18 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { ROUTES } from "@/shared/config/routes";
-import { LocalStorageService } from "@/shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 
 const Home = () => {
   const router = useRouter();
 
   useEffect(() => {
-    const accessToken = LocalStorageService.getAccessToken();
+    const accessToken = LocalStorageService.get(
+      LocalStorageServiceKeys.ACCESS_TOKEN,
+    );
     if (accessToken) {
       router.push(ROUTES.NEWS);
     } else {

@@ -2,7 +2,10 @@ import { FC } from "react";
 import { useRouter } from "next/navigation";
 
 import { ROUTES } from "@/shared/config/routes";
-import { LocalStorageService } from "@/shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 
 import styles from "./Options.module.scss";
 import { UserIcon } from "@/shared/assets/icons/UserIcon";
@@ -14,9 +17,9 @@ export const Options: FC = () => {
   const handleOnClickToProfile = () => router.replace(ROUTES.ME);
 
   const handleOnClickLogout = () => {
-    LocalStorageService.deleteAccessToken();
-    LocalStorageService.deleteRefreshToken();
-    LocalStorageService.deleteUsername();
+    LocalStorageService.remove(LocalStorageServiceKeys.ACCESS_TOKEN);
+    LocalStorageService.remove(LocalStorageServiceKeys.REFRESH_TOKEN);
+    LocalStorageService.remove(LocalStorageServiceKeys.USERNAME);
     router.replace(ROUTES.SIGN_IN);
   };
 
