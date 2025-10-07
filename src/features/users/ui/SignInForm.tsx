@@ -9,19 +9,19 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
-import { SignInRequestDTO } from "@/shared/types/src";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
 import { BaseInput } from "components/inputs/base-input/base-input";
 import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
 import Link from "../../../../packages/ui-kit/src/components/link/link";
-
-import styles from "./Form.module.scss";
 import {
   defaultSignInValues,
   ProfileFormData,
   ProfileFormResolver,
 } from "./form-resolver";
+import { SignInRequestDTO } from "@/shared/types/api/generated";
+
+import styles from "./Form.module.scss";
 
 const SignInForm: FC = () => {
   const [signInError, setSignInError] = useState<string | null>(null);

@@ -9,7 +9,6 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
-import { SignUpRequestDTO } from "@/shared/types/src";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
 import {
   defaultSignUpValues,
@@ -17,6 +16,7 @@ import {
   SignUpFormResolver,
 } from "./form-resolver";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
+import { SignInRequestDTO } from "@/shared/types/api/generated";
 import { BaseInput } from "components/inputs/base-input/base-input";
 import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
@@ -38,7 +38,7 @@ const SignUpForm: FC = () => {
     formState: { errors },
   } = methods;
 
-  const onSubmit = async (input: SignUpRequestDTO & { confirm: string }) => {
+  const onSubmit = async (input: SignInRequestDTO & { confirm: string }) => {
     try {
       setSignUpError(null);
 

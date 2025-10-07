@@ -10,7 +10,7 @@ import {
   UserGetInfoResponseDTO,
   UserUpdateRequestDTO,
   UserUpdateResponseDTO,
-} from "@/shared/types/src";
+} from "@/shared/types/api/generated";
 
 export const UsersAPI = createApi({
   reducerPath: "usersApi",

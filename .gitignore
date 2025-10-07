@@ -11,6 +11,7 @@
 !.yarn/versions
 
 /packages/ui-kit
+src/shared/types/api/
 
 # testing
 /coverage

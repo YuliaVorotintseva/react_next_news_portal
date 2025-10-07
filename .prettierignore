@@ -4,3 +4,4 @@ coverage
 node_modules
 packages/ui-kit
 src/shared/types
+src/shared/types/api/

@@ -1,8 +1,0 @@
-{
-  "inputs": [
-    {
-      "inputFile": "./news_portal.swagger.json"
-    }
-  ],
-  "output": "../api/openapi.json"
-}

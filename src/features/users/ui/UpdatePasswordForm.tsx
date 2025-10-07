@@ -12,10 +12,6 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
-import {
-  UserUpdatePasswordDTO,
-  UserUpdateRequestDTO,
-} from "@/shared/types/src";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import {
@@ -23,6 +19,10 @@ import {
   UpdatePasswordFormData,
   UpdatePasswordFormResolver,
 } from "./form-resolver";
+import {
+  UserUpdatePasswordDTO,
+  UserUpdateRequestDTO,
+} from "@/shared/types/api/generated";
 import { InputPassword } from "components/inputs/input-password/input-password";
 import Button from "components/buttons/button/button";
 

@@ -13,6 +13,9 @@
     "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "lint:prettier:fix": "prettier --write .",
     "lint:stylelint:fix": "stylelint \"src/**/*.css\" --fix",
+    "openapi:download": "dotenv -e .env -- bash -c 'curl \"$OPENAPI_URL\" -o ./src/shared/types/api/openapi.json'",
+    "openapi:generate": "openapi-generator-cli generate -i ./src/shared/types/api/openapi.json -g typescript-axios --skip-validate-spec --enable-post-process-file -o ./src/shared/types/api/generated",
+    "openapi": "yarn openapi:download && yarn openapi:generate",
     "prepare": "husky",
     "typecheck": "tsc --noEmit"
   },
@@ -34,10 +37,7 @@
     "react-dom": "19.1.0",
     "react-hook-form": "^7.63.0",
     "react-redux": "^9.2.0",
-    "react-router": "^7.9.3",
-    "sass": "^1.93.2",
-    "sass-loader": "^16.0.5",
-    "zod": "^4.1.11"
+    "react-router": "^7.9.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -45,12 +45,16 @@
     "@types/node": "^20",
     "@types/react": "^19.1.16",
     "@types/react-dom": "^19.1.9",
+    "dotenv-cli": "^10.0.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.1",
     "prettier": "^3.6.2",
+    "sass": "^1.93.2",
+    "sass-loader": "^16.0.5",
     "stylelint": "^16.24.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "zod": "^4.1.12"
   }
 }

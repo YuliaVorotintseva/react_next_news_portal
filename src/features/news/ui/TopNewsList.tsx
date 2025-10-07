@@ -4,9 +4,9 @@ import { FC, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { ROUTES } from "@/shared/config/routes";
+import { NewsGetTopResponseDTO } from "@/shared/types/api/generated";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetTopNewsQuery } from "@/shared/store/api/NewsAPI";
-import { NewsGetTopResponseDTO } from "@/shared/types/src";
 import { Divider } from "components/divider/divider";
 import Spinner from "components/spinner/spinner";
 import Button from "components/buttons/button/button";

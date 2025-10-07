@@ -5,7 +5,7 @@ import { FC, useEffect, useState } from "react";
 import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
-import { GetNewsResponseDTO } from "@/shared/types/src";
+import { GetNewsResponseDTO } from "@/shared/types/api/generated";
 import { ROUTES } from "@/shared/config/routes";
 import Link from "components/link/link";
 

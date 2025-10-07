@@ -8,7 +8,7 @@ import {
   SignInResponseDTO,
   SignUpRequestDTO,
   SignUpResponseDTO,
-} from "@/shared/types/src";
+} from "@/shared/types/api/generated";
 
 export const AuthAPI = createApi({
   reducerPath: "authApi",

@@ -10,12 +10,12 @@ import {
 } from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
-import { UserUpdateRequestDTO } from "@/shared/types/src";
 import {
   defaultProfileValues,
   ProfileFormData,
   ProfileFormResolver,
 } from "./form-resolver";
+import { UserUpdateRequestDTO } from "@/shared/types/api/generated";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { BaseInput } from "components/inputs/base-input/base-input";

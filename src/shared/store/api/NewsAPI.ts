@@ -12,7 +12,7 @@ import {
   NewsGetManyResponseDTO,
   NewsGetOneResponseDTO,
   NewsGetTopResponseDTO,
-} from "@/shared/types/src";
+} from "@/shared/types/api/generated";
 
 export const NewsAPI = createApi({
   reducerPath: "newsApi",
