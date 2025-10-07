@@ -95,6 +95,7 @@ const SignUpForm: FC = () => {
                       {...field}
                       label={"Пароль"}
                       placeholder={"Введите пароль"}
+                      contentLeft={<></>}
                     />
                     {errors.password && <span>{errors.password.message}</span>}
                   </>
@@ -109,13 +110,14 @@ const SignUpForm: FC = () => {
                       {...field}
                       label={"Подтвердить пароль"}
                       placeholder={"Введите пароль еще раз"}
+                      contentLeft={<></>}
                     />
                     {errors.confirm && <span>{errors.confirm.message}</span>}
                   </>
                 )}
               />
             </div>
-            {signUpError && <span>{signUpError}</span>}
+            {signUpError && <span className={styles.error}>{signUpError}</span>}
             <Button type="submit" text="Создать" className={styles.form__btn} />
           </form>
         </FormProvider>

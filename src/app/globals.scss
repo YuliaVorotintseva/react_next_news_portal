@@ -9,6 +9,7 @@
   --control-hover-color: #6a6a6a;
   --control-pressed-color: #424242;
   --text-teritary-color: #858585;
+  --incorrect-value-color: #D00000;
 }
 
 body {
@@ -30,4 +31,8 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+label p {
+  color: var(--control-main-color) !important;
 }

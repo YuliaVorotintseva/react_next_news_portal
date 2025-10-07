@@ -80,7 +80,7 @@ const SignInForm: FC = () => {
                     label={"Логин"}
                     placeholder={"Введите логин"}
                   />
-                  {errors.usermame && <span>{errors.usermame.message}</span>}
+                  {errors.username && <span>{errors.username.message}</span>}
                 </>
               )}
             />
@@ -93,8 +93,13 @@ const SignInForm: FC = () => {
                     {...field}
                     label={"Пароль"}
                     placeholder={"Введите пароль"}
+                    contentLeft={<></>}
                   />
-                  {errors.password && <span>{errors.password.message}</span>}
+                  {errors.password && (
+                    <span className={styles.error}>
+                      {errors.password.message}
+                    </span>
+                  )}
                 </>
               )}
             />

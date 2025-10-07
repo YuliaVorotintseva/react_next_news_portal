@@ -83,8 +83,8 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                         label={"Логин"}
                         placeholder={"Введите логин"}
                       />
-                      {errors.usermame && (
-                        <span>{errors.usermame.message}</span>
+                      {errors.username && (
+                        <span>{errors.username.message}</span>
                       )}
                     </>
                   )}
@@ -111,6 +111,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                         {...field}
                         label={"Пароль"}
                         placeholder={"Введите пароль"}
+                        contentLeft={<></>}
                       />
                       {errors.password && (
                         <span>{errors.password.message}</span>
@@ -129,7 +130,9 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 </div>
               </div>
             </div>
-            {updateProfileError && <span>{updateProfileError}</span>}
+            {updateProfileError && (
+              <span className={styles.error}>{updateProfileError}</span>
+            )}
           </form>
         </FormProvider>
       </div>

@@ -94,6 +94,7 @@ export const UpdatePasswordForm: FC = () => {
                       {...field}
                       label={"Текущий пароль"}
                       placeholder={"Введите текущий пароль"}
+                      contentLeft={<></>}
                     />
                     {errors.currentPassword && (
                       <span>{errors.currentPassword.message}</span>
@@ -110,6 +111,7 @@ export const UpdatePasswordForm: FC = () => {
                       {...field}
                       label={"Новый пароль"}
                       placeholder={"Введите новый пароль"}
+                      contentLeft={<></>}
                     />
                     {errors.newPassword && (
                       <span>{errors.newPassword.message}</span>
@@ -126,6 +128,7 @@ export const UpdatePasswordForm: FC = () => {
                       {...field}
                       label={"Подтвердите новый пароль"}
                       placeholder={"Введите новый пароль еще раз"}
+                      contentLeft={<></>}
                     />
                     {errors.confirmNewPassword && (
                       <span>{errors.confirmNewPassword.message}</span>
@@ -134,7 +137,9 @@ export const UpdatePasswordForm: FC = () => {
                 )}
               />
             </div>
-            {updatePasswordError && <span>{updatePasswordError}</span>}
+            {updatePasswordError && (
+              <span className={styles.error}>{updatePasswordError}</span>
+            )}
             <Button
               type="submit"
               size="large"

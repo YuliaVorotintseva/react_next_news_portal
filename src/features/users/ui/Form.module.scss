@@ -70,3 +70,7 @@ $btn-pressed-color: var(--control-pressed-color);
   align-items: end;
   gap: 8px;
 }
+
+.error {
+  color: var(--incorrect-value-color);
+}
