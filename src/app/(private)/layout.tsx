@@ -1,7 +1,9 @@
 import { FC, ReactNode } from "react";
+import Link from "next/link";
 
 import { LogoIcon } from "@/shared/assets/icons/LogoIcon";
 import { UserInfo } from "./(user-info)/UserInfo";
+import { ROUTES } from "@/shared/config/routes";
 
 import "./globals.scss";
 
@@ -12,7 +14,9 @@ type PrivateLayoutProps = {
 const PrivateLayout: FC<PrivateLayoutProps> = ({ children }) => (
   <div className="content">
     <div className="info">
-      <LogoIcon size="small" />
+      <Link href={ROUTES.NEWS}>
+        <LogoIcon size="small" />
+      </Link>
       <UserInfo />
     </div>
     <div className="container__private">{children}</div>
