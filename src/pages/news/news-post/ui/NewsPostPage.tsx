@@ -9,6 +9,7 @@ import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import Spinner from "../../../../../packages/ui-kit/src/components/spinner/spinner";
 
 import styles from "./NewsPostPage.module.scss";
+import NotFoundError from "./not-found-error/not-found";
 
 type NewsPostProps = {
   params: Promise<{ id: string }>;
@@ -20,7 +21,7 @@ export const NewsPostPage: FC<NewsPostProps> = ({ params }) => {
   const { data: post, isLoading } = useGetOneQuery({ id });
 
   if (!post) {
-    return <span>Новость не найдена</span>;
+    return <NotFoundError />;
   }
 
   return (
