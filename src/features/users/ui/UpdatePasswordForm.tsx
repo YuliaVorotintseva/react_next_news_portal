@@ -23,8 +23,8 @@ import {
   UserUpdatePasswordDTO,
   UserUpdateRequestDTO,
 } from "@/shared/types/api/generated";
-import { InputPassword } from "components/inputs/input-password/input-password";
-import Button from "components/buttons/button/button";
+import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
+import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
 
 import styles from "./Form.module.scss";
 
@@ -51,9 +51,7 @@ export const UpdatePasswordForm: FC = () => {
     formState: { errors },
   } = methods;
 
-  const onSubmit = async (
-    input: UserUpdatePasswordDTO & { confirmNewPassword: string },
-  ) => {
+  const onSubmit = async (input: UpdatePasswordFormData) => {
     let errorMessage = "Не удалось обновить пароль";
     try {
       setUpdatePasswordError(null);
@@ -63,9 +61,14 @@ export const UpdatePasswordForm: FC = () => {
         throw new Error(errorMessage);
       }
 
+      const updatePasswordData: UserUpdatePasswordDTO = {
+        password: input.currentPassword,
+        newPassword: input.newPassword,
+      };
+
       const updateData: UserUpdateRequestDTO = {
         username: user?.username,
-        passwordData: input,
+        passwordData: updatePasswordData,
       };
 
       const { data } = await updateProfile(updateData);
@@ -97,7 +100,7 @@ export const UpdatePasswordForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <InputPassword
+                    <InputPasswordComponent
                       {...field}
                       label={"Текущий пароль"}
                       placeholder={"Введите текущий пароль"}
@@ -116,7 +119,7 @@ export const UpdatePasswordForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <InputPassword
+                    <InputPasswordComponent
                       {...field}
                       label={"Новый пароль"}
                       placeholder={"Введите новый пароль"}
@@ -135,7 +138,7 @@ export const UpdatePasswordForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <InputPassword
+                    <InputPasswordComponent
                       {...field}
                       label={"Подтвердите новый пароль"}
                       placeholder={"Введите новый пароль еще раз"}
@@ -153,7 +156,7 @@ export const UpdatePasswordForm: FC = () => {
                 <span className={styles.error}>{updatePasswordError}</span>
               )}
             </div>
-            <Button
+            <ButtonComponent
               type="submit"
               size="large"
               text="Сохранить"

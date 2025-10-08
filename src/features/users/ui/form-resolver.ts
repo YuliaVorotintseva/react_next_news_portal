@@ -56,7 +56,8 @@ export const defaultSignUpValues = {
 };
 
 export const defaultProfileValues = {
-  username: LocalStorageService.get(LocalStorageServiceKeys.USERNAME),
+  username:
+    LocalStorageService.get(LocalStorageServiceKeys.USERNAME) || undefined,
   password: "",
 };
 

@@ -6,10 +6,10 @@ import { useRouter } from "next/navigation";
 import { useGetOneQuery } from "@/shared/store/api/NewsAPI";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import Spinner from "../../../../../packages/ui-kit/src/components/spinner/spinner";
+import { SpinnerComponent } from "@/shared/ui/spinners/SpinnerComponent/SpinnerComponent";
+import NotFoundError from "./not-found-error/not-found";
 
 import styles from "./NewsPostPage.module.scss";
-import NotFoundError from "./not-found-error/not-found";
 
 type NewsPostProps = {
   params: Promise<{ id: string }>;
@@ -27,7 +27,7 @@ export const NewsPostPage: FC<NewsPostProps> = ({ params }) => {
   return (
     <>
       {isLoading ? (
-        <Spinner />
+        <SpinnerComponent />
       ) : (
         <div className={styles.news}>
           <BackButton onClick={() => router.back()} />

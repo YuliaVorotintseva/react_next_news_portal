@@ -1,7 +1,7 @@
 import { FC } from "react";
 
+import { IconButtonComponent } from "../IconButtonComponent/IconButtonComponent";
 import { BackIcon } from "@/shared/assets/icons/BackIcon";
-import IconButton from "components/buttons/icon-button/icon-button";
 
 import styles from "./BackButton.module.scss";
 
@@ -10,7 +10,7 @@ type BackButtonProps = {
 };
 
 export const BackButton: FC<BackButtonProps> = ({ onClick }) => (
-  <IconButton
+  <IconButtonComponent
     size="large"
     icon={<BackIcon />}
     className={styles.btn}

@@ -7,9 +7,9 @@ import { ROUTES } from "@/shared/config/routes";
 import { NewsGetTopResponseDTO } from "@/shared/types/api/generated";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetTopNewsQuery } from "@/shared/store/api/NewsAPI";
-import { Divider } from "components/divider/divider";
-import Spinner from "components/spinner/spinner";
-import Button from "components/buttons/button/button";
+import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
+import { SpinnerComponent } from "@/shared/ui/spinners/SpinnerComponent/SpinnerComponent";
+import { DividerComponent } from "@/shared/ui/dividers/DividerComponent/DividerComponent";
 
 import styles from "./TopNewsList.module.scss";
 
@@ -27,7 +27,7 @@ export const TopNewsList: FC = () => {
   return (
     <>
       {isLoading ? (
-        <Spinner />
+        <SpinnerComponent />
       ) : (
         <div>
           <div className={styles.container}>
@@ -52,7 +52,7 @@ export const TopNewsList: FC = () => {
                         <p>{news.shortDescription}</p>
                       </div>
                     </div>
-                    <Divider />
+                    <DividerComponent />
                   </div>
                 ))
               ) : (
@@ -62,21 +62,25 @@ export const TopNewsList: FC = () => {
               )}
             </div>
             {currentNews.length < 10 ? (
-              <Button
+              <ButtonComponent
                 variant="secondary"
                 size="large"
                 text="Показать еще"
                 onClick={() =>
-                  setCurrentNews(currentNews.concat(posts.slice(5)))
+                  setCurrentNews(
+                    currentNews.concat((posts && posts.slice(5)) || []),
+                  )
                 }
                 style={{ width: "100%" }}
               />
             ) : (
-              <Button
+              <ButtonComponent
                 variant="secondary"
                 size="large"
                 text="Скрыть"
-                onClick={() => setCurrentNews(posts.slice(0, 5))}
+                onClick={() =>
+                  setCurrentNews((posts && posts.slice(0, 5)) || [])
+                }
                 style={{ width: "100%" }}
               />
             )}

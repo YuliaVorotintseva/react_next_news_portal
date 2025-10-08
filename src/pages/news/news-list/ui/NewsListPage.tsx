@@ -3,11 +3,11 @@
 import { FC, useEffect, useState } from "react";
 
 import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
+import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
 import { GetNewsResponseDTO } from "@/shared/types/api/generated";
 import { ROUTES } from "@/shared/config/routes";
-import Link from "components/link/link";
 
 import styles from "./NewsListPage.module.scss";
 
@@ -60,7 +60,10 @@ export const NewsListPage: FC = () => {
               </div>
               <div className={styles.header__description}>
                 <p>{news?.shortDescription}</p>
-                <Link text="Читать больше" href={`${ROUTES.NEWS}/${news.id}`} />
+                <LinkComponent
+                  text="Читать больше"
+                  href={`${ROUTES.NEWS}/${news.id}`}
+                />
               </div>
             </div>
             <img src={news.imageUrl || undefined} alt={news.title} />

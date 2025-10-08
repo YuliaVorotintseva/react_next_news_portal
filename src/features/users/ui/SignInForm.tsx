@@ -10,16 +10,16 @@ import {
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
-import { BaseInput } from "components/inputs/base-input/base-input";
-import { InputPassword } from "components/inputs/input-password/input-password";
-import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
-import Link from "../../../../packages/ui-kit/src/components/link/link";
 import {
   defaultSignInValues,
   ProfileFormData,
   ProfileFormResolver,
 } from "./form-resolver";
 import { SignInRequestDTO } from "@/shared/types/api/generated";
+import { BaseInputComponent } from "@/shared/ui/inputs/BaseInputComponent/BaseInputComponent";
+import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
+import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
+import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 
 import styles from "./Form.module.scss";
 
@@ -75,7 +75,7 @@ const SignInForm: FC = () => {
               control={control}
               render={({ field }) => (
                 <div>
-                  <BaseInput
+                  <BaseInputComponent
                     {...field}
                     label={"Логин"}
                     placeholder={"Введите логин"}
@@ -93,7 +93,7 @@ const SignInForm: FC = () => {
               control={control}
               render={({ field }) => (
                 <>
-                  <InputPassword
+                  <InputPasswordComponent
                     {...field}
                     label={"Пароль"}
                     placeholder={"Введите пароль"}
@@ -109,14 +109,14 @@ const SignInForm: FC = () => {
             />
           </div>
           <div className={styles.link__container}>
-            <Link
+            <LinkComponent
               text="Создать аккаунт"
               href={ROUTES.SIGN_UP}
               className={styles.link__to_signup}
             />
           </div>
           {signInError && <span className={styles.error}>{signInError}</span>}
-          <Button
+          <ButtonComponent
             type="submit"
             size="large"
             text="Войти"

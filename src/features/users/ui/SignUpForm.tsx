@@ -17,9 +17,9 @@ import {
 } from "./form-resolver";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { SignInRequestDTO } from "@/shared/types/api/generated";
-import { BaseInput } from "components/inputs/base-input/base-input";
-import { InputPassword } from "components/inputs/input-password/input-password";
-import Button from "../../../../packages/ui-kit/src/components/buttons/button/button";
+import { BaseInputComponent } from "@/shared/ui/inputs/BaseInputComponent/BaseInputComponent";
+import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
+import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
 
 import styles from "./Form.module.scss";
 
@@ -77,7 +77,7 @@ const SignUpForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <BaseInput
+                    <BaseInputComponent
                       {...field}
                       label={"Логин"}
                       placeholder={"Введите логин"}
@@ -95,7 +95,7 @@ const SignUpForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <InputPassword
+                    <InputPasswordComponent
                       {...field}
                       label={"Пароль"}
                       placeholder={"Введите пароль"}
@@ -114,7 +114,7 @@ const SignUpForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <InputPassword
+                    <InputPasswordComponent
                       {...field}
                       label={"Подтвердить пароль"}
                       placeholder={"Введите пароль еще раз"}
@@ -130,7 +130,11 @@ const SignUpForm: FC = () => {
               />
             </div>
             {signUpError && <span className={styles.error}>{signUpError}</span>}
-            <Button type="submit" text="Создать" className={styles.form__btn} />
+            <ButtonComponent
+              type="submit"
+              text="Создать"
+              className={styles.form__btn}
+            />
           </form>
         </FormProvider>
       </div>

@@ -18,9 +18,9 @@ import {
 import { UserUpdateRequestDTO } from "@/shared/types/api/generated";
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import { BaseInput } from "components/inputs/base-input/base-input";
-import { InputPassword } from "components/inputs/input-password/input-password";
-import Button from "components/buttons/button/button";
+import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
+import { BaseInputComponent } from "@/shared/ui/inputs/BaseInputComponent/BaseInputComponent";
+import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
 
 import styles from "./Form.module.scss";
 
@@ -85,7 +85,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   control={control}
                   render={({ field }) => (
                     <div>
-                      <BaseInput
+                      <BaseInputComponent
                         {...field}
                         label={"Логин"}
                         placeholder={"Введите логин"}
@@ -100,7 +100,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 />
                 {dirtyFields.username && (
                   <div>
-                    <Button
+                    <ButtonComponent
                       size="small"
                       text="Изменить"
                       variant="primary"
@@ -116,7 +116,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   control={control}
                   render={({ field }) => (
                     <div>
-                      <InputPassword
+                      <InputPasswordComponent
                         {...field}
                         label={"Пароль"}
                         placeholder={"Введите пароль"}
@@ -131,7 +131,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   )}
                 />
                 <div>
-                  <Button
+                  <ButtonComponent
                     size="small"
                     text="Изменить"
                     variant="secondary"
