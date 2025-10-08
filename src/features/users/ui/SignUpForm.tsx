@@ -76,44 +76,56 @@ const SignUpForm: FC = () => {
                 name="username"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <BaseInput
                       {...field}
                       label={"Логин"}
                       placeholder={"Введите логин"}
                     />
-                    {errors.username && <span>{errors.username.message}</span>}
-                  </>
+                    {errors.username && (
+                      <span className={styles.error__special}>
+                        {errors.username.message}
+                      </span>
+                    )}
+                  </div>
                 )}
               />
               <Controller
                 name="password"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <InputPassword
                       {...field}
                       label={"Пароль"}
                       placeholder={"Введите пароль"}
                       contentLeft={<></>}
                     />
-                    {errors.password && <span>{errors.password.message}</span>}
-                  </>
+                    {errors.password && (
+                      <span className={styles.error__special}>
+                        {errors.password.message}
+                      </span>
+                    )}
+                  </div>
                 )}
               />
               <Controller
                 name="confirm"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <InputPassword
                       {...field}
                       label={"Подтвердить пароль"}
                       placeholder={"Введите пароль еще раз"}
                       contentLeft={<></>}
                     />
-                    {errors.confirm && <span>{errors.confirm.message}</span>}
-                  </>
+                    {errors.confirm && (
+                      <span className={styles.error__special}>
+                        {errors.confirm.message}
+                      </span>
+                    )}
+                  </div>
                 )}
               />
             </div>

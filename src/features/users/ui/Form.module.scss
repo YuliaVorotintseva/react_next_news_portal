@@ -3,6 +3,7 @@ $bg-secondary-color: var(--background-secondary-color);
 $btn-main-color: var(--control-main-color);
 $btn-hover-color: var(--control-hover-color);
 $btn-pressed-color: var(--control-pressed-color);
+$error-font-text: var(--font-text-small);
 
 .auth {
   display: flex;
@@ -72,5 +73,11 @@ $btn-pressed-color: var(--control-pressed-color);
 }
 
 .error {
+  font-size: $error-font-text;
   color: var(--incorrect-value-color);
+}
+
+.error__special {
+  font-size: $error-font-text;
+  color: var(--text-teritary-color);
 }

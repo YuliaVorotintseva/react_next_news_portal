@@ -33,6 +33,10 @@ export const UpdatePasswordForm: FC = () => {
     null,
   );
   const [isOpenAlert, setIsOpenAlert] = useState(false);
+  const [alertData, setAlertData] = useState<{
+    text: string;
+    isSuccess: boolean;
+  }>({ text: "Данные успешно изменены", isSuccess: true });
   const router = useRouter();
   const { data: user } = useGetMeQuery();
   const [updateProfile] = useUpdateProfileMutation();
@@ -70,10 +74,13 @@ export const UpdatePasswordForm: FC = () => {
       }
 
       LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
-      setIsOpenAlert(true);
+      setAlertData({ text: "Пароль изменен", isSuccess: true });
     } catch (error: unknown) {
       console.log(error);
       setUpdatePasswordError(errorMessage);
+      setAlertData({ text: "Не удалось сохранить пароль", isSuccess: false });
+    } finally {
+      setIsOpenAlert(true);
     }
   };
 
@@ -89,7 +96,7 @@ export const UpdatePasswordForm: FC = () => {
                 name="currentPassword"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <InputPassword
                       {...field}
                       label={"Текущий пароль"}
@@ -97,16 +104,18 @@ export const UpdatePasswordForm: FC = () => {
                       contentLeft={<></>}
                     />
                     {errors.currentPassword && (
-                      <span>{errors.currentPassword.message}</span>
+                      <span className={styles.error__special}>
+                        {errors.currentPassword.message}
+                      </span>
                     )}
-                  </>
+                  </div>
                 )}
               />
               <Controller
                 name="newPassword"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <InputPassword
                       {...field}
                       label={"Новый пароль"}
@@ -114,16 +123,18 @@ export const UpdatePasswordForm: FC = () => {
                       contentLeft={<></>}
                     />
                     {errors.newPassword && (
-                      <span>{errors.newPassword.message}</span>
+                      <span className={styles.error__special}>
+                        {errors.newPassword.message}
+                      </span>
                     )}
-                  </>
+                  </div>
                 )}
               />
               <Controller
                 name="confirmNewPassword"
                 control={control}
                 render={({ field }) => (
-                  <>
+                  <div>
                     <InputPassword
                       {...field}
                       label={"Подтвердите новый пароль"}
@@ -131,15 +142,17 @@ export const UpdatePasswordForm: FC = () => {
                       contentLeft={<></>}
                     />
                     {errors.confirmNewPassword && (
-                      <span>{errors.confirmNewPassword.message}</span>
+                      <span className={styles.error__special}>
+                        {errors.confirmNewPassword.message}
+                      </span>
                     )}
-                  </>
+                  </div>
                 )}
               />
+              {updatePasswordError && (
+                <span className={styles.error}>{updatePasswordError}</span>
+              )}
             </div>
-            {updatePasswordError && (
-              <span className={styles.error}>{updatePasswordError}</span>
-            )}
             <Button
               type="submit"
               size="large"
@@ -151,8 +164,8 @@ export const UpdatePasswordForm: FC = () => {
       </div>
       {isOpenAlert && (
         <Alert
-          text="Пароль изменен"
-          isSuccess={true}
+          text={alertData.text}
+          isSuccess={alertData.isSuccess}
           onClick={() => setIsOpenAlert(false)}
         />
       )}

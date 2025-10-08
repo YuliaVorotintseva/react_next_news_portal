@@ -74,14 +74,18 @@ const SignInForm: FC = () => {
               name="username"
               control={control}
               render={({ field }) => (
-                <>
+                <div>
                   <BaseInput
                     {...field}
                     label={"Логин"}
                     placeholder={"Введите логин"}
                   />
-                  {errors.username && <span>{errors.username.message}</span>}
-                </>
+                  {errors.username && (
+                    <span className={styles.error__special}>
+                      {errors.username.message}
+                    </span>
+                  )}
+                </div>
               )}
             />
             <Controller
@@ -96,7 +100,7 @@ const SignInForm: FC = () => {
                     contentLeft={<></>}
                   />
                   {errors.password && (
-                    <span className={styles.error}>
+                    <span className={styles.error__special}>
                       {errors.password.message}
                     </span>
                   )}
@@ -111,7 +115,7 @@ const SignInForm: FC = () => {
               className={styles.link__to_signup}
             />
           </div>
-          {signInError && <span>{signInError}</span>}
+          {signInError && <span className={styles.error}>{signInError}</span>}
           <Button
             type="submit"
             size="large"

@@ -33,6 +33,10 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
     null,
   );
   const [isOpenAlert, setIsOpenAlert] = useState(false);
+  const [alertData, setAlertData] = useState<{
+    text: string;
+    isSuccess: boolean;
+  }>({ text: "Данные успешно изменены", isSuccess: true });
   const router = useRouter();
   const [updateProfile] = useUpdateProfileMutation();
   const methods = useForm<ProfileFormData>({
@@ -57,10 +61,13 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
       }
 
       LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
-      setIsOpenAlert(true);
+      setAlertData({ text: "Логин изменен", isSuccess: true });
     } catch (error: unknown) {
       console.log(error);
       setUpdateProfileError(errorMessage);
+      setAlertData({ text: "Не удалось изменить логин", isSuccess: false });
+    } finally {
+      setIsOpenAlert(true);
     }
   };
 
@@ -77,16 +84,18 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   name="username"
                   control={control}
                   render={({ field }) => (
-                    <>
+                    <div>
                       <BaseInput
                         {...field}
                         label={"Логин"}
                         placeholder={"Введите логин"}
                       />
                       {errors.username && (
-                        <span>{errors.username.message}</span>
+                        <span className={styles.error__special}>
+                          {errors.username.message}
+                        </span>
                       )}
-                    </>
+                    </div>
                   )}
                 />
                 {dirtyFields.username && (
@@ -106,7 +115,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   name="password"
                   control={control}
                   render={({ field }) => (
-                    <>
+                    <div>
                       <InputPassword
                         {...field}
                         label={"Пароль"}
@@ -114,9 +123,11 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                         contentLeft={<></>}
                       />
                       {errors.password && (
-                        <span>{errors.password.message}</span>
+                        <span className={styles.error__special}>
+                          {errors.password.message}
+                        </span>
                       )}
-                    </>
+                    </div>
                   )}
                 />
                 <div>
@@ -129,17 +140,17 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   />
                 </div>
               </div>
+              {updateProfileError && (
+                <span className={styles.error}>{updateProfileError}</span>
+              )}
             </div>
-            {updateProfileError && (
-              <span className={styles.error}>{updateProfileError}</span>
-            )}
           </form>
         </FormProvider>
       </div>
       {isOpenAlert && (
         <Alert
-          text="Логин изменен"
-          isSuccess={true}
+          text={alertData.text}
+          isSuccess={alertData.isSuccess}
           onClick={() => setIsOpenAlert(false)}
         />
       )}
