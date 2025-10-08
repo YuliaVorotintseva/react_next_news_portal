@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, ReactNode } from "react";
+import { FC, ReactNode, Suspense } from "react";
 
 import { NewsListProvider } from "./(context)/NewsListContextProvider";
 import { TopNewsList } from "@/features/news/ui/TopNewsList";
@@ -8,6 +8,7 @@ import { useNewsList } from "./(context)/useNewsList";
 import { Tabs } from "@/shared/ui/tabs/Tabs";
 
 import "./globals.scss";
+import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
 
 type NewsListLayoutProps = {
   children: ReactNode;
@@ -33,7 +34,9 @@ const NewsListLayout: FC<NewsListLayoutProps> = ({ children }) => (
       <NewsListTabs />
       <div className="container__news_list">
         {children}
-        <TopNewsList />
+        <Suspense fallback={<SkeletonComponent variant="square" />}>
+          <TopNewsList />
+        </Suspense>
       </div>
     </div>
   </NewsListProvider>

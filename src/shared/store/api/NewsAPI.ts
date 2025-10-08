@@ -62,6 +62,7 @@ export const NewsAPI = createApi({
         return currentArg?.nextCursor !== previousArg?.nextCursor;
       },
       providesTags: ["News"],
+      keepUnusedDataFor: 24 * 7 * 60 ** 2,
     }),
     getTopNews: builder.query<Array<NewsGetTopResponseDTO>, void>({
       query: () => ({

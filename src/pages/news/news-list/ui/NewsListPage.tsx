@@ -1,13 +1,19 @@
 "use client";
 
 import { FC, useEffect, useState } from "react";
+import { GetStaticPaths, GetStaticProps } from "next";
 
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "@/shared/services/LocalStorageService";
 import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
 import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
 import { GetNewsResponseDTO } from "@/shared/types/api/generated";
 import { ROUTES } from "@/shared/config/routes";
+import { ENV } from "@/shared/config/env";
 
 import styles from "./NewsListPage.module.scss";
 
@@ -82,4 +88,55 @@ export const NewsListPage: FC = () => {
       )}
     </div>
   );
+};
+
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: [],
+  fallback: "blocking",
+});
+
+async function getNewsData(params: { size: number; forLastWeek: boolean }) {
+  const accessToken = LocalStorageService.get(
+    LocalStorageServiceKeys.ACCESS_TOKEN,
+  );
+
+  const response = await fetch(`${ENV.apiUrl}${ROUTES.NEWS}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify(params),
+  }).then((res) => res.json());
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch news");
+  }
+
+  return response;
+}
+
+export const getStaticProps: GetStaticProps = async () => {
+  try {
+    const data = await getNewsData({
+      size: 10,
+      forLastWeek: true,
+    });
+
+    return {
+      props: {
+        initialData: data,
+        lastGenerated: Date.now(),
+      },
+      revalidate: 24 * 7 * 60 ** 2,
+    };
+  } catch (error) {
+    return {
+      props: {
+        initialData: null,
+        error: "Failed to load news",
+      },
+      revalidate: 60 ** 2,
+    };
+  }
 };
