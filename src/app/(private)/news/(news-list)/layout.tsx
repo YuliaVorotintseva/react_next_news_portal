@@ -1,14 +1,17 @@
 "use client";
 
-import { FC, ReactNode, Suspense } from "react";
+import { FC, lazy, ReactNode, Suspense } from "react";
 
+import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
 import { NewsListProvider } from "./(context)/NewsListContextProvider";
-import { TopNewsList } from "@/features/news/ui/TopNewsList";
 import { useNewsList } from "./(context)/useNewsList";
 import { Tabs } from "@/shared/ui/tabs/Tabs";
 
 import "./globals.scss";
-import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
+
+const LazyTopNewsList = lazy(
+  () => import("../../../../features/news/ui/TopNewsList"),
+);
 
 type NewsListLayoutProps = {
   children: ReactNode;
@@ -35,7 +38,7 @@ const NewsListLayout: FC<NewsListLayoutProps> = ({ children }) => (
       <div className="container__news_list">
         {children}
         <Suspense fallback={<SkeletonComponent variant="square" />}>
-          <TopNewsList />
+          <LazyTopNewsList />
         </Suspense>
       </div>
     </div>

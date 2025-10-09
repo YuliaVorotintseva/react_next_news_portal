@@ -13,7 +13,7 @@ import { DividerComponent } from "@/shared/ui/dividers/DividerComponent/DividerC
 
 import styles from "./TopNewsList.module.scss";
 
-export const TopNewsList: FC = () => {
+const TopNewsList: FC = () => {
   const router = useRouter();
   const { data: posts, isLoading } = useGetTopNewsQuery();
   const [currentNews, setCurrentNews] = useState<NewsGetTopResponseDTO[]>([]);
@@ -90,3 +90,5 @@ export const TopNewsList: FC = () => {
     </>
   );
 };
+
+export default TopNewsList;
