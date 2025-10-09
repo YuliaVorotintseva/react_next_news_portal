@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import { ENV } from "@/shared/config/env";
 import { ROUTES } from "@/shared/config/routes";
 import { NewsPostContent } from "../../../../pages/news/news-post/ui/NewsPostContent";
@@ -52,12 +54,18 @@ export const generateStaticParams = async () => {
 };
 
 type NewsPostPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 const NewsPostPage = async ({ params }: NewsPostPageProps) => {
-  const post = await getNewsPost(params.id);
-  return NewsPostContent(post);
+  const { id } = await params;
+  const post = await getNewsPost(id);
+
+  if (!post) {
+    notFound();
+  }
+
+  return <NewsPostContent post={post} />;
 };
 
 export default NewsPostPage;

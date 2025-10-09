@@ -6,13 +6,16 @@ import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsL
 import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
-import { GetNewsResponseDTO } from "@/shared/types/api/generated";
+import {
+  GetNewsResponseDTO,
+  NewsGetManyResponseDTO,
+} from "@/shared/types/api/generated";
 import { ROUTES } from "@/shared/config/routes";
 
 import styles from "./NewsListContent.module.scss";
 
 type NewsListContentProps = {
-  initialData: GetNewsResponseDTO[];
+  initialData: NewsGetManyResponseDTO;
 };
 
 export const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
@@ -21,8 +24,9 @@ export const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
     size: 10,
     forLastWeek,
   });
-  const [currentNews, setCurrentNews] =
-    useState<GetNewsResponseDTO[]>(initialData);
+  const [currentNews, setCurrentNews] = useState<GetNewsResponseDTO[]>(
+    initialData.results,
+  );
 
   useEffect(() => {
     const handleScroll = async () => {

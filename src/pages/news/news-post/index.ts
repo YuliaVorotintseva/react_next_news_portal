@@ -1,1 +1,1 @@
-export { NewsPostPage } from "./ui/NewsPostContent";
+export { NewsPostContent } from "./ui/NewsPostContent";
