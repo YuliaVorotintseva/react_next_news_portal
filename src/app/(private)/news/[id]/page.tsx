@@ -1,52 +1,17 @@
 import { notFound } from "next/navigation";
 
-import { ENV } from "@/shared/config/env";
-import { ROUTES } from "@/shared/config/routes";
 import { NewsPostContent } from "../../../../pages/news/news-post/ui/NewsPostContent";
-
-const getTopNews = async () => {
-  try {
-    const response = await fetch(`${ENV.apiUrl}${ROUTES.TOP_NEWS_IDS}`, {
-      next: { revalidate: 3600 },
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch top news");
-    }
-
-    const results = await response.json();
-    return results.ids as string[];
-  } catch (error: unknown) {
-    console.log(error);
-  }
-};
-
-const getNewsPost = async (id: string) => {
-  try {
-    const response = await fetch(`${ENV.apiUrl}${ROUTES.NEWS}/${id}`, {
-      next: { revalidate: 60 ** 2 },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch news post with id: ${id}`);
-    }
-
-    const results = await response.json();
-    return results;
-  } catch (error: unknown) {
-    console.log(error);
-  }
-};
+import { getNewsIds, getOneNewsPost } from "@/shared/utils/ServerApi";
 
 export const generateStaticParams = async () => {
   try {
-    const posts = await getTopNews();
+    const result = await getNewsIds(10);
 
-    if (!posts || posts.length === 0) {
+    if (result.error || !result.data?.ids) {
       return [];
     }
 
-    return posts.map((id) => ({ id }));
+    return result.data.ids.map((id) => ({ id }));
   } catch (error: unknown) {
     console.log(`Error generating static params: ${error}`);
     return [];
@@ -59,13 +24,13 @@ type NewsPostPageProps = {
 
 const NewsPostPage = async ({ params }: NewsPostPageProps) => {
   const { id } = await params;
-  const post = await getNewsPost(id);
+  const result = await getOneNewsPost(id);
 
-  if (!post) {
+  if (result.error || !result.data) {
     notFound();
   }
 
-  return <NewsPostContent post={post} />;
+  return <NewsPostContent post={result.data} />;
 };
 
 export default NewsPostPage;

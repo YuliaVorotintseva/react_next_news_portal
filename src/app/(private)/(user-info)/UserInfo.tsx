@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 
 import {
   LocalStorageService,
@@ -13,7 +13,16 @@ import styles from "./UserInfo.module.scss";
 
 export const UserInfo: FC = () => {
   const [isShowOptions, setIsShowOptions] = useState(false);
-  const username = LocalStorageService.get(LocalStorageServiceKeys.USERNAME);
+  const [username, setUsername] = useState<string | null>(null);
+
+  useEffect(() => {
+    const stored = LocalStorageService.get(LocalStorageServiceKeys.USERNAME);
+    setUsername(stored);
+  }, []);
+
+  if (!username) {
+    setUsername("unknown");
+  }
 
   return (
     <div className={styles.wrapper}>
