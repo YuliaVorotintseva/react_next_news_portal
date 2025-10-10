@@ -1,3 +1,3 @@
-import { ProfilePage } from "@/pages/users/profile";
+import ProfilePage from "@/pages/users/profile";
 
 export default ProfilePage;

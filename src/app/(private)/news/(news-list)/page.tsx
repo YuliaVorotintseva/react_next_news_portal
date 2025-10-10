@@ -1,5 +1,5 @@
 import { makeStore } from "@/shared/store/store";
-import { NewsListContent } from "@/pages/news/news-list";
+import NewsListContent from "@/pages/news/news-list";
 import { NewsServerAPI } from "@/shared/store/api/NewsServerAPI";
 
 const NewsListPage = async () => {

@@ -18,7 +18,7 @@ type NewsListContentProps = {
   initialData: NewsGetManyResponseDTO;
 };
 
-export const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
+const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
   const { forLastWeek } = useNewsList();
   const { data, isFetching, refetch } = useGetManyNewsQuery({
     size: 10,
@@ -92,3 +92,5 @@ export const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
     </div>
   );
 };
+
+export default NewsListContent;

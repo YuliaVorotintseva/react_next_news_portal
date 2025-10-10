@@ -1,3 +1,3 @@
-import { SignUpPage } from "@/pages/user/sign-up";
+import SignUpPage from "@/pages/user/sign-up";
 
 export default SignUpPage;

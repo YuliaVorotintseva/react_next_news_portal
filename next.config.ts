@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   sassOptions: {
-    additionalData: (content, loaderContext) => {
+    additionalData: (
+      content: string,
+      loaderContext: { resourcePath: string },
+    ) => {
       const { resourcePath } = loaderContext;
 
       if (resourcePath.includes("/assets/")) {

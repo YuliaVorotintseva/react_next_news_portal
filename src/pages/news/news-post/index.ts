@@ -1,1 +1,3 @@
-export { NewsPostContent } from "./ui/NewsPostContent";
+import NewsPostContent from "./ui/news-post/NewsPostContent";
+
+export default NewsPostContent;

@@ -33,6 +33,7 @@
     "@reduxjs/toolkit": "^2.9.0",
     "date-fns": "^4.1.0",
     "next": "15.5.4",
+    "next-redux-wrapper": "^8.1.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.63.0",
@@ -50,10 +51,12 @@
     "eslint-config-next": "15.5.4",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.1",
+    "null-loader": "^4.0.1",
     "prettier": "^3.6.2",
     "sass": "^1.93.2",
     "sass-loader": "^16.0.5",
     "stylelint": "^16.24.0",
+    "ts-loader": "^9.5.4",
     "typescript": "5.9.3",
     "zod": "^4.1.12"
   }

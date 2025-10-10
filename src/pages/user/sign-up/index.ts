@@ -1,1 +1,3 @@
-export { SignUpPage } from "./ui/SignUpPage";
+import SignUpPage from "./ui/sign-up/SignUpPage";
+
+export default SignUpPage;

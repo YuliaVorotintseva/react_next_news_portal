@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { NewsPostContent } from "../../../../pages/news/news-post/ui/NewsPostContent";
 import { getNewsIds, getOneNewsPost } from "@/shared/utils/ServerApi";
+import NewsPostContent from "@/pages/news/news-post";
 
 export const generateStaticParams = async () => {
   try {

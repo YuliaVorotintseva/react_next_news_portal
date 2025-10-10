@@ -1,5 +1,7 @@
 import SignUpForm from "@/features/users/ui/SignUpForm";
 
-export const SignUpPage = () => {
+const SignUpPage = () => {
   return <SignUpForm />;
 };
+
+export default SignUpPage;

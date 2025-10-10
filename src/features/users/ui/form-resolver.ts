@@ -1,11 +1,6 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
-
 const baseSchema = z.string().min(1, "Это поле должно быть заполнено");
 
 const passwordSchema = z
@@ -56,8 +51,7 @@ export const defaultSignUpValues = {
 };
 
 export const defaultProfileValues = {
-  username:
-    LocalStorageService.get(LocalStorageServiceKeys.USERNAME) || undefined,
+  username: "",
   password: "",
 };
 

@@ -14,7 +14,7 @@ type NewsPostProps = {
   post: NewsGetOneResponseDTO;
 };
 
-export const NewsPostContent: FC<NewsPostProps> = ({ post }) => {
+const NewsPostContent: FC<NewsPostProps> = ({ post }) => {
   const router = useRouter();
 
   if (!post) {
@@ -42,3 +42,5 @@ export const NewsPostContent: FC<NewsPostProps> = ({ post }) => {
     </div>
   );
 };
+
+export default NewsPostContent;

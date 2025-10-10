@@ -1,5 +1,7 @@
 import SignInForm from "@/features/users/ui/SignInForm";
 
-export const SignInPage = () => {
+const SignInPage = () => {
   return <SignInForm />;
 };
+
+export default SignInPage;
