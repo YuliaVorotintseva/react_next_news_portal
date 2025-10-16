@@ -1,7 +1,8 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
+import { HTTP_METHODS } from "@/shared/config/httpMethods";
+import { ENDPOINTS } from "@/shared/config/endpoints";
 import { ROUTES } from "@/shared/config/routes";
-import { ENV } from "@/shared/config/env";
 import {
   RefreshTokenResponseDTO,
   SignInRequestDTO,
@@ -9,32 +10,31 @@ import {
   SignUpRequestDTO,
   SignUpResponseDTO,
 } from "@/shared/types/api/generated";
+import { baseQuery } from "@/shared/config/baseQuery";
 
 export const AuthAPI = createApi({
   reducerPath: "authApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: ENV.apiUrl,
-  }),
+  baseQuery: baseQuery,
   tagTypes: ["User"],
   endpoints: (builder) => ({
     signIn: builder.mutation<SignInResponseDTO, SignInRequestDTO>({
       query: (credentials) => ({
-        url: ROUTES.SIGN_IN,
-        method: "POST",
+        url: `${ROUTES.AUTH}${ENDPOINTS.SIGN_IN}`,
+        method: HTTP_METHODS.POST,
         body: credentials,
       }),
     }),
     signUp: builder.mutation<SignUpResponseDTO, SignUpRequestDTO>({
       query: (userData) => ({
-        url: ROUTES.SIGN_UP,
-        method: "POST",
+        url: `${ROUTES.AUTH}${ENDPOINTS.SIGN_UP}`,
+        method: HTTP_METHODS.POST,
         body: userData,
       }),
     }),
     refresh: builder.mutation<RefreshTokenResponseDTO, void>({
       query: () => ({
-        url: ROUTES.REFRESH,
-        method: "POST",
+        url: `${ROUTES.AUTH}${ENDPOINTS.REFRESH}`,
+        method: HTTP_METHODS.POST,
       }),
     }),
   }),

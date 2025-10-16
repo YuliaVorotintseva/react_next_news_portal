@@ -1,12 +1,8 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-import { GetManyNewsParams } from "@/shared/types/types";
+import { baseQuery } from "@/shared/config/baseQuery";
+import { ENDPOINTS } from "@/shared/config/endpoints";
 import { ROUTES } from "@/shared/config/routes";
-import { ENV } from "@/shared/config/env";
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
 import {
   NewsGetLastResponseDTO,
   NewsGetManyResponseDTO,
@@ -14,22 +10,15 @@ import {
   NewsGetTopResponseDTO,
 } from "@/shared/types/api/generated";
 
+interface GetManyNewsParams {
+  size?: number;
+  nextCursor?: string;
+  forLastWeek?: boolean;
+}
+
 export const NewsAPI = createApi({
   reducerPath: "newsApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: ENV.apiUrl,
-    prepareHeaders: (headers) => {
-      const accessToken = LocalStorageService.get(
-        LocalStorageServiceKeys.ACCESS_TOKEN,
-      );
-
-      if (accessToken != null) {
-        headers.set("Authorization", `Bearer ${accessToken}`);
-      }
-
-      return headers;
-    },
-  }),
+  baseQuery: baseQuery,
   tagTypes: ["News"],
   endpoints: (builder) => ({
     getManyNews: builder.query<NewsGetManyResponseDTO, GetManyNewsParams>({
@@ -41,6 +30,7 @@ export const NewsAPI = createApi({
           nextCursor: args.nextCursor,
         },
       }),
+
       merge: (currentCache, newPage) => {
         if (!currentCache.results) {
           return newPage;
@@ -51,6 +41,7 @@ export const NewsAPI = createApi({
           meta: newPage.meta,
         };
       },
+
       serializeQueryArgs: ({ endpointName, queryArgs }) => {
         return {
           endpointName,
@@ -58,23 +49,27 @@ export const NewsAPI = createApi({
           forLastWeek: queryArgs.forLastWeek,
         };
       },
+
       forceRefetch({ currentArg, previousArg }) {
         return currentArg?.nextCursor !== previousArg?.nextCursor;
       },
       providesTags: ["News"],
       keepUnusedDataFor: 24 * 7 * 60 ** 2,
     }),
+
     getTopNews: builder.query<Array<NewsGetTopResponseDTO>, void>({
       query: () => ({
-        url: ROUTES.TOP_NEWS,
+        url: `${ROUTES.NEWS}${ENDPOINTS.TOP_NEWS}`,
       }),
     }),
+
     getLastNewsIds: builder.query<NewsGetLastResponseDTO, { amount?: number }>({
       query: ({ amount = 10 }) => ({
-        url: ROUTES.TOP_NEWS_IDS,
+        url: `${ROUTES.NEWS}${ENDPOINTS.TOP_NEWS_IDS}`,
         params: { amount },
       }),
     }),
+
     getOne: builder.query<NewsGetOneResponseDTO, { id: string }>({
       query: ({ id }) => ({
         url: `${ROUTES.NEWS}/${id}`,

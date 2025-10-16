@@ -1,38 +1,23 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
-import { ENV } from "@/shared/config/env";
+import { ENDPOINTS } from "@/shared/config/endpoints";
+import { HTTP_METHODS } from "@/shared/config/httpMethods";
 import {
   UserGetInfoResponseDTO,
   UserUpdateRequestDTO,
   UserUpdateResponseDTO,
 } from "@/shared/types/api/generated";
+import { baseQueryWithAuth } from "@/shared/config/baseQuery";
 
 export const UsersAPI = createApi({
   reducerPath: "usersApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: ENV.apiUrl,
-    prepareHeaders: (headers) => {
-      const accessToken = LocalStorageService.get(
-        LocalStorageServiceKeys.ACCESS_TOKEN,
-      );
-
-      if (accessToken != null) {
-        headers.set("Authorization", `Bearer ${accessToken}`);
-      }
-
-      return headers;
-    },
-  }),
+  baseQuery: baseQueryWithAuth,
   tagTypes: ["User"],
   endpoints: (builder) => ({
     getMe: builder.query<UserGetInfoResponseDTO, void>({
       query: () => ({
-        url: ROUTES.ME,
+        url: `${ROUTES.USERS}${ENDPOINTS.ME}`,
       }),
       providesTags: ["User"],
     }),
@@ -42,7 +27,7 @@ export const UsersAPI = createApi({
     >({
       query: (userData) => ({
         url: ROUTES.USERS,
-        method: "PATCH",
+        method: HTTP_METHODS.PATCH,
         body: userData,
       }),
     }),
