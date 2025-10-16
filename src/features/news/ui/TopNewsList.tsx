@@ -1,5 +1,3 @@
-"use client";
-
 import { FC, lazy, Suspense } from "react";
 
 import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";

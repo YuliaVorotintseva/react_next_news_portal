@@ -8,10 +8,6 @@ import {
   useGetMeQuery,
   useUpdateProfileMutation,
 } from "@/shared/store/api/UsersAPI";
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import {
@@ -76,7 +72,6 @@ export const UpdatePasswordForm: FC = () => {
         throw new Error(errorMessage);
       }
 
-      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
       setAlertData({ text: "Пароль изменен", isSuccess: true });
     } catch (error: unknown) {
       console.log(error);

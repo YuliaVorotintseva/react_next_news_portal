@@ -4,10 +4,6 @@ import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import {
@@ -60,7 +56,6 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
         throw new Error(errorMessage);
       }
 
-      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, data.username);
       setAlertData({ text: "Логин изменен", isSuccess: true });
     } catch (error: unknown) {
       console.log(error);

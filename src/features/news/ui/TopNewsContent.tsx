@@ -1,3 +1,5 @@
+"use client";
+
 import { FC, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -56,7 +58,7 @@ const TopNewsContent: FC = () => {
         <div className={styles.container}>
           <h2>Популярные новости</h2>
           <div className={styles.news_list}>
-            {currentNews.length > 0 ? (
+            {(currentNews &&
               currentNews.map((news, index) => (
                 <div key={`${news.id}-${index}`}>
                   <div
@@ -67,18 +69,17 @@ const TopNewsContent: FC = () => {
                       <div className={styles.header__title}>
                         <h3>{news.title}</h3>
                       </div>
-                      <span className={styles.date}>
-                        {getFormattedDate(news.createdAt.toString())}
-                      </span>
                     </div>
-                    <div className={styles.item__description}>
-                      <p>{news.shortDescription}</p>
-                    </div>
+                    <span className={styles.date}>
+                      {getFormattedDate(news.createdAt.toString())}
+                    </span>
+                  </div>
+                  <div className={styles.item__description}>
+                    <p>{news.shortDescription}</p>
                   </div>
                   {index < currentNews.length - 1 && <DividerComponent />}
                 </div>
-              ))
-            ) : (
+              ))) ?? (
               <div className={styles.info}>
                 <span>Новости не найдены</span>
               </div>

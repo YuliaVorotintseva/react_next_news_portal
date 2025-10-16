@@ -9,6 +9,7 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import { ENDPOINTS } from "@/shared/config/endpoints";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
 import {
   defaultSignUpValues,
@@ -47,7 +48,6 @@ const SignUpForm: FC = () => {
         throw new Error("Регистрация не выполнена");
       }
 
-      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, input.username);
       LocalStorageService.set(
         LocalStorageServiceKeys.ACCESS_TOKEN,
         data?.accessToken,
@@ -67,7 +67,9 @@ const SignUpForm: FC = () => {
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
-        <BackButton onClick={() => router.replace(ROUTES.SIGN_IN)} />
+        <BackButton
+          onClick={() => router.replace(`${ROUTES.AUTH}${ENDPOINTS.SIGN_IN}`)}
+        />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Создать аккаунт</h1>

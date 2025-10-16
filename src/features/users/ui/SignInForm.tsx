@@ -9,6 +9,7 @@ import {
   LocalStorageService,
   LocalStorageServiceKeys,
 } from "@/shared/services/LocalStorageService";
+import { ENDPOINTS } from "@/shared/config/endpoints";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
 import {
   defaultSignInValues,
@@ -47,7 +48,6 @@ const SignInForm: FC = () => {
         throw new Error("Авторизация не выполнена");
       }
 
-      LocalStorageService.set(LocalStorageServiceKeys.USERNAME, input.username);
       LocalStorageService.set(
         LocalStorageServiceKeys.ACCESS_TOKEN,
         data?.accessToken,
@@ -111,7 +111,7 @@ const SignInForm: FC = () => {
           <div className={styles.link__container}>
             <LinkComponent
               text="Создать аккаунт"
-              href={ROUTES.SIGN_UP}
+              href={`${ROUTES.AUTH}${ENDPOINTS.SIGN_UP}`}
               className={styles.link__to_signup}
             />
           </div>
