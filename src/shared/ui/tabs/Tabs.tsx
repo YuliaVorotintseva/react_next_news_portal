@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 
 import styles from "./Tabs.module.scss";
 
@@ -7,35 +7,26 @@ type TabItem = {
 };
 
 export type TabsProps = {
-  index: number;
+  tabIndex: number;
   tabs: TabItem[];
-  onChange: (index: number) => void;
+  onChange: () => void;
 };
 
-export const Tabs: FC<TabsProps> = ({ index, tabs, onChange }) => {
-  const [tabIndex, setTabIndex] = useState(index);
-
-  const onClick = (index: number) => {
-    setTabIndex(index);
-    onChange(index);
-  };
-
-  return (
-    <div className={styles.tabs__btns}>
-      {tabs.map((tab, index) => (
-        <button
-          key={index}
-          className={
-            index === tabIndex
-              ? `${styles.tabs__btn} ${styles.active}`
-              : styles.tabs__btn
-          }
-          onClick={() => onClick(index)}
-          disabled={index === tabIndex}
-        >
-          {tab.content}
-        </button>
-      ))}
-    </div>
-  );
-};
+export const Tabs: FC<TabsProps> = ({ tabIndex, tabs, onChange }) => (
+  <div className={styles.tabs__btns}>
+    {tabs.map((tab, index) => (
+      <button
+        key={index}
+        className={
+          index === tabIndex
+            ? `${styles.tabs__btn} ${styles.active}`
+            : styles.tabs__btn
+        }
+        onClick={onChange}
+        disabled={index === tabIndex}
+      >
+        {tab.content}
+      </button>
+    ))}
+  </div>
+);
