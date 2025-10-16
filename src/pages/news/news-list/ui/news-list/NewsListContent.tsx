@@ -2,10 +2,11 @@
 
 import { FC, useEffect, useState } from "react";
 
-import { useNewsList } from "@/app/(private)/news/(news-list)/(context)/useNewsList";
+import { useNewsList } from "@/shared/libs/NewsListContext/useNewsList";
 import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
+import { useHandleScroll } from "@/shared/hooks/useHandleScroll";
 import {
   GetNewsResponseDTO,
   NewsGetManyResponseDTO,
@@ -27,22 +28,15 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
   const [currentNews, setCurrentNews] = useState<GetNewsResponseDTO[]>(
     initialData.results,
   );
+  const { handleScroll } = useHandleScroll(refetch);
 
   useEffect(() => {
-    const handleScroll = async () => {
-      if (
-        window.innerHeight + window.scrollY >=
-        document.body.offsetHeight - 100
-      ) {
-        if (data?.meta.hasMore && !isFetching) {
-          await refetch();
-        }
-      }
-    };
+    const scrollEvent = async () =>
+      await handleScroll(data?.meta.hasMore, isFetching);
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", scrollEvent);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", scrollEvent);
   }, [isFetching, refetch]);
 
   useEffect(() => {
@@ -57,7 +51,7 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
 
   return (
     <div className={styles.news__list}>
-      {currentNews.length !== 0 ? (
+      {(currentNews &&
         currentNews.map((news, index) => (
           <div key={index} className={styles.news__item_short}>
             <div className={styles.news__header}>
@@ -77,8 +71,7 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
             </div>
             <img src={news.imageUrl || undefined} alt={news.title} />
           </div>
-        ))
-      ) : (
+        ))) ?? (
         <div className={styles.info}>
           <span>Новости не найдены</span>
         </div>

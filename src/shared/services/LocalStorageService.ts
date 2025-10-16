@@ -1,7 +1,6 @@
 export const LocalStorageServiceKeys = {
   ACCESS_TOKEN: "accessToken",
   REFRESH_TOKEN: "refreshToken",
-  USERNAME: "username",
 };
 
 export type LocalStorageServiceKeysType =
