@@ -1,20 +1,11 @@
 import { FC, ReactNode } from "react";
 
-import { LogoIcon } from "@/shared/assets/icons/LogoIcon";
+import { UserDataLayout } from "@/widgets/layouts/UserDataLayout/UserDataLayout";
 
-import "./globals.scss";
+type LayoutProps = { children: ReactNode };
 
-type UserDataLayoutProps = {
-  children: ReactNode;
-};
-
-const UserDataLayout: FC<UserDataLayoutProps> = ({ children }) => (
-  <div className="wrapper">
-    <div className="logo">
-      <LogoIcon size="large" />
-    </div>
-    <div className="content">{children}</div>
-  </div>
+const UserDataCommonLayout: FC<LayoutProps> = ({ children }) => (
+  <UserDataLayout>{children}</UserDataLayout>
 );
 
-export default UserDataLayout;
+export default UserDataCommonLayout;

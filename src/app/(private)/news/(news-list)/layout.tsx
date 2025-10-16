@@ -1,27 +1,11 @@
-"use client";
-
 import { FC, ReactNode } from "react";
 
-import { NewsListTabs } from "./NewsListTabs";
-import { TopNewsList } from "@/features/news/ui/TopNewsList";
-import { NewsListProvider } from "./(context)/NewsListContextProvider";
+import { NewsListLayout } from "@/widgets/layouts/NewsListLayout/NewsListLayout";
 
-import "./globals.scss";
+type LayoutProps = { children: ReactNode };
 
-type NewsListLayoutProps = {
-  children: ReactNode;
-};
-
-const NewsListLayout: FC<NewsListLayoutProps> = ({ children }) => (
-  <NewsListProvider>
-    <div className="wrapper__news_list">
-      <NewsListTabs />
-      <div className="container__news_list">
-        {children}
-        <TopNewsList />
-      </div>
-    </div>
-  </NewsListProvider>
+const NewsListCommonLayout: FC<LayoutProps> = ({ children }) => (
+  <NewsListLayout>{children}</NewsListLayout>
 );
 
-export default NewsListLayout;
+export default NewsListCommonLayout;

@@ -1,18 +1,18 @@
 import { makeStore } from "@/shared/store/store";
+import { NewsAPI } from "@/shared/store/api/NewsAPI";
 import NewsListContent from "@/pages/news/news-list";
-import { NewsServerAPI } from "@/shared/store/api/NewsServerAPI";
 
 const NewsListPage = async () => {
   const store = makeStore();
 
   await store.dispatch(
-    NewsServerAPI.endpoints.getManyNews.initiate({
+    NewsAPI.endpoints.getManyNews.initiate({
       size: 10,
       forLastWeek: false,
     }),
   );
 
-  const initialData = NewsServerAPI.endpoints.getManyNews.select({
+  const initialData = NewsAPI.endpoints.getManyNews.select({
     size: 10,
     forLastWeek: false,
   })(store.getState());
