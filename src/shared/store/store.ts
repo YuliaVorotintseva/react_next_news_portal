@@ -1,22 +1,14 @@
-import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { configureStore } from "@reduxjs/toolkit";
 
-import { AuthAPI } from "./api/AuthAPI";
-import { UsersAPI } from "./api/UsersAPI";
-import { NewsAPI } from "./api/NewsAPI";
+import { CoreAPI } from "./api/CoreAPI";
 
 export const makeStore = () =>
   configureStore({
-    reducer: combineReducers({
-      [AuthAPI.reducerPath]: AuthAPI.reducer,
-      [UsersAPI.reducerPath]: UsersAPI.reducer,
-      [NewsAPI.reducerPath]: NewsAPI.reducer,
-    }),
+    reducer: {
+      [CoreAPI.reducerPath]: CoreAPI.reducer,
+    },
     middleware: (getDefaultMiddleware) =>
-      getDefaultMiddleware().concat(
-        AuthAPI.middleware,
-        UsersAPI.middleware,
-        NewsAPI.middleware,
-      ),
+      getDefaultMiddleware().concat(CoreAPI.middleware),
   });
 
 export type AppStore = ReturnType<typeof makeStore>;

@@ -1,6 +1,3 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
-
-import { baseQuery } from "@/shared/config/baseQuery";
 import { ENDPOINTS } from "@/shared/config/endpoints";
 import { ROUTES } from "@/shared/config/routes";
 import {
@@ -9,6 +6,7 @@ import {
   NewsGetOneResponseDTO,
   NewsGetTopResponseDTO,
 } from "@/shared/types/api/generated";
+import { CoreAPI } from "./CoreAPI";
 
 interface GetManyNewsParams {
   size?: number;
@@ -16,10 +14,7 @@ interface GetManyNewsParams {
   forLastWeek?: boolean;
 }
 
-export const NewsAPI = createApi({
-  reducerPath: "newsApi",
-  baseQuery: baseQuery,
-  tagTypes: ["News"],
+export const NewsAPI = CoreAPI.injectEndpoints({
   endpoints: (builder) => ({
     getManyNews: builder.query<NewsGetManyResponseDTO, GetManyNewsParams>({
       query: (args) => ({
@@ -53,7 +48,6 @@ export const NewsAPI = createApi({
       forceRefetch({ currentArg, previousArg }) {
         return currentArg?.nextCursor !== previousArg?.nextCursor;
       },
-      providesTags: ["News"],
       keepUnusedDataFor: 24 * 7 * 60 ** 2,
     }),
 
@@ -74,7 +68,6 @@ export const NewsAPI = createApi({
       query: ({ id }) => ({
         url: `${ROUTES.NEWS}/${id}`,
       }),
-      providesTags: ["News"],
     }),
   }),
 });

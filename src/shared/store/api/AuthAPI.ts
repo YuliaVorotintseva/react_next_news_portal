@@ -1,5 +1,3 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
-
 import { HTTP_METHODS } from "@/shared/config/httpMethods";
 import { ENDPOINTS } from "@/shared/config/endpoints";
 import { ROUTES } from "@/shared/config/routes";
@@ -10,12 +8,9 @@ import {
   SignUpRequestDTO,
   SignUpResponseDTO,
 } from "@/shared/types/api/generated";
-import { baseQuery } from "@/shared/config/baseQuery";
+import { CoreAPI } from "./CoreAPI";
 
-export const AuthAPI = createApi({
-  reducerPath: "authApi",
-  baseQuery: baseQuery,
-  tagTypes: ["User"],
+export const AuthAPI = CoreAPI.injectEndpoints({
   endpoints: (builder) => ({
     signIn: builder.mutation<SignInResponseDTO, SignInRequestDTO>({
       query: (credentials) => ({

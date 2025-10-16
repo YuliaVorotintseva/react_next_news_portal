@@ -1,16 +1,12 @@
-import { fetchBaseQuery } from "@reduxjs/toolkit/query";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { ENV } from "./env";
+import { ENV } from "@/shared/config/env";
 import {
   LocalStorageService,
   LocalStorageServiceKeys,
-} from "../services/LocalStorageService";
+} from "@/shared/services/LocalStorageService";
 
-export const baseQuery = fetchBaseQuery({
-  baseUrl: ENV.apiUrl,
-});
-
-export const baseQueryWithAuth = fetchBaseQuery({
+const baseQuery = fetchBaseQuery({
   baseUrl: ENV.apiUrl,
   prepareHeaders: (headers) => {
     const accessToken = LocalStorageService.get(
@@ -23,4 +19,10 @@ export const baseQueryWithAuth = fetchBaseQuery({
 
     return headers;
   },
+});
+
+export const CoreAPI = createApi({
+  reducerPath: "api",
+  baseQuery,
+  endpoints: () => ({}),
 });
