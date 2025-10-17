@@ -19,6 +19,6 @@ export const PrivateLayout: FC<PrivateLayoutProps> = ({ children }) => (
       </Link>
       <UserInfo />
     </div>
-    <div className="container__private">{children}</div>
+    <div className={styles.container__private}>{children}</div>
   </div>
 );

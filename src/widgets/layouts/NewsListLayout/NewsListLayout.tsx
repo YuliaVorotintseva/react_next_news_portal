@@ -13,7 +13,9 @@ type NewsListLayoutProps = {
 export const NewsListLayout: FC<NewsListLayoutProps> = ({ children }) => (
   <NewsListProvider>
     <div className={styles.wrapper__news_list}>
-      <NewsListTabs />
+      <div className={styles.tabs}>
+        <NewsListTabs />
+      </div>
       <div className={styles.container__news_list}>
         {children}
         <TopNewsList />

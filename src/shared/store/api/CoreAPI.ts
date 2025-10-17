@@ -2,16 +2,14 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { ENV } from "@/shared/config/env";
 import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
+  CookieService,
+  CookieServiceKeys,
+} from "@/shared/services/CookiesService";
 
 const baseQuery = fetchBaseQuery({
   baseUrl: ENV.apiUrl,
   prepareHeaders: (headers) => {
-    const accessToken = LocalStorageService.get(
-      LocalStorageServiceKeys.ACCESS_TOKEN,
-    );
+    const accessToken = CookieService.get(CookieServiceKeys.ACCESS_TOKEN);
 
     if (accessToken != null) {
       headers.set("Authorization", `Bearer ${accessToken}`);

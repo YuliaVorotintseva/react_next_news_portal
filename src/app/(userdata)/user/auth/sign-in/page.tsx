@@ -1,3 +1,7 @@
-import SignInPage from "@/pages/user/sign-in";
+import SignInForm from "@/features/users/ui/SignInForm";
+
+const SignInPage = () => {
+  return <SignInForm />;
+};
 
 export default SignInPage;

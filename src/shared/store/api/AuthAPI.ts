@@ -33,6 +33,7 @@ export const AuthAPI = CoreAPI.injectEndpoints({
       }),
     }),
   }),
+  overrideExisting: false,
 });
 
 export const { useSignInMutation, useSignUpMutation, useRefreshMutation } =

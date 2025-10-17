@@ -70,6 +70,7 @@ export const NewsAPI = CoreAPI.injectEndpoints({
       }),
     }),
   }),
+  overrideExisting: false,
 });
 
 export const {

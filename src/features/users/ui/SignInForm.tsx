@@ -5,10 +5,6 @@ import { useRouter } from "next/navigation";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
-import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
 import { ENDPOINTS } from "@/shared/config/endpoints";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
 import {
@@ -23,6 +19,10 @@ import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonCompo
 import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
 
 import styles from "./Form.module.scss";
+import {
+  CookieService,
+  CookieServiceKeys,
+} from "@/shared/services/CookiesService";
 
 const SignInForm: FC = () => {
   const [signInError, setSignInError] = useState<string | null>(null);
@@ -48,14 +48,8 @@ const SignInForm: FC = () => {
         throw new Error("Авторизация не выполнена");
       }
 
-      LocalStorageService.set(
-        LocalStorageServiceKeys.ACCESS_TOKEN,
-        data?.accessToken,
-      );
-      LocalStorageService.set(
-        LocalStorageServiceKeys.REFRESH_TOKEN,
-        data?.refreshToken,
-      );
+      CookieService.set(CookieServiceKeys.ACCESS_TOKEN, data.accessToken);
+      CookieService.set(CookieServiceKeys.REFRESH_TOKEN, data.refreshToken);
 
       router.replace(ROUTES.NEWS);
     } catch (error: unknown) {

@@ -26,6 +26,7 @@ export const UsersAPI = CoreAPI.injectEndpoints({
       }),
     }),
   }),
+  overrideExisting: false,
 });
 
 export const { useGetMeQuery, useUpdateProfileMutation } = UsersAPI;

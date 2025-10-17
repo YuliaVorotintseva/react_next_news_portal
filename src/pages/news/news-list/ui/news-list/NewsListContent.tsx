@@ -40,12 +40,6 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
   }, [isFetching, refetch]);
 
   useEffect(() => {
-    data &&
-      data.results.length !== 0 &&
-      setCurrentNews(currentNews.concat(data.results));
-  }, [data]);
-
-  useEffect(() => {
     data && data.results && setCurrentNews(data.results);
   }, [forLastWeek]);
 

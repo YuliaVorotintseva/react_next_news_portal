@@ -3,16 +3,16 @@ import { useRouter } from "next/navigation";
 import { ENDPOINTS } from "@/shared/config/endpoints";
 import { ROUTES } from "@/shared/config/routes";
 import {
-  LocalStorageService,
-  LocalStorageServiceKeys,
-} from "@/shared/services/LocalStorageService";
+  CookieService,
+  CookieServiceKeys,
+} from "@/shared/services/CookiesService";
 
 export const useHandleMethods = () => {
   const router = useRouter();
 
   const handleOnClickLogout = () => {
-    LocalStorageService.remove(LocalStorageServiceKeys.ACCESS_TOKEN);
-    LocalStorageService.remove(LocalStorageServiceKeys.REFRESH_TOKEN);
+    CookieService.remove(CookieServiceKeys.ACCESS_TOKEN);
+    CookieService.remove(CookieServiceKeys.REFRESH_TOKEN);
     router.replace(`${ROUTES.AUTH}${ENDPOINTS.SIGN_IN}`);
   };
 
