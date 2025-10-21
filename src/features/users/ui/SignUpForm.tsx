@@ -14,9 +14,9 @@ import {
 } from "./form-resolver";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 import { SignInRequestDTO } from "@/shared/types/api/generated";
-import { BaseInputComponent } from "@/shared/ui/inputs/BaseInputComponent/BaseInputComponent";
-import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
-import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
+import { BaseInputComponent } from "@/shared/ui";
+import { InputPasswordComponent } from "@/shared/ui";
+import { ButtonComponent } from "@/shared/ui";
 
 import styles from "./Form.module.scss";
 import {

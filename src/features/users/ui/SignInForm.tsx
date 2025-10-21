@@ -13,10 +13,10 @@ import {
   ProfileFormResolver,
 } from "./form-resolver";
 import { SignInRequestDTO } from "@/shared/types/api/generated";
-import { BaseInputComponent } from "@/shared/ui/inputs/BaseInputComponent/BaseInputComponent";
-import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
-import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
-import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
+import { BaseInputComponent } from "@/shared/ui";
+import { InputPasswordComponent } from "@/shared/ui";
+import { ButtonComponent } from "@/shared/ui";
+import { LinkComponent } from "@/shared/ui";
 
 import styles from "./Form.module.scss";
 import {

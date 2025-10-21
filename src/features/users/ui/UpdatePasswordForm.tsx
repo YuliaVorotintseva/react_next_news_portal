@@ -19,8 +19,8 @@ import {
   UserUpdatePasswordDTO,
   UserUpdateRequestDTO,
 } from "@/shared/types/api/generated";
-import { InputPasswordComponent } from "@/shared/ui/inputs/InputPasswordComponent/InputPasswordComponent";
-import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
+import { InputPasswordComponent } from "@/shared/ui";
+import { ButtonComponent } from "@/shared/ui";
 
 import styles from "./Form.module.scss";
 

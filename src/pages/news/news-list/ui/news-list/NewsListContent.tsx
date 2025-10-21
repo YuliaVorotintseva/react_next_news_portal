@@ -3,7 +3,7 @@
 import { FC, useEffect, useState } from "react";
 
 import { useNewsList } from "@/shared/libs/NewsListContext/useNewsList";
-import { LinkComponent } from "@/shared/ui/links/LinkComponent/LinkComponent";
+import { LinkComponent } from "@/shared/ui";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
 import { useHandleScroll } from "@/shared/hooks/useHandleScroll";

@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 
-import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
+import { SkeletonComponent } from "@/shared/ui";
 
 const Loading: FC = () => (
   <SkeletonComponent

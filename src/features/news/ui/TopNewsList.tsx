@@ -1,6 +1,6 @@
 import { FC, lazy, Suspense } from "react";
 
-import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
+import { SkeletonComponent } from "@/shared/ui";
 
 const LazyTopNewsContent = lazy(() => import("./TopNewsContent"));
 

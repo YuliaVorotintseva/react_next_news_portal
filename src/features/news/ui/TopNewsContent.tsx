@@ -7,9 +7,9 @@ import { ROUTES } from "@/shared/config/routes";
 import { useGetTopNewsQuery } from "@/shared/store/api/NewsAPI";
 import { NewsGetTopResponseDTO } from "@/shared/types/api/generated";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
-import { ButtonComponent } from "@/shared/ui/buttons/ButtonComponent/ButtonComponent";
-import { DividerComponent } from "@/shared/ui/dividers/DividerComponent/DividerComponent";
-import { SkeletonComponent } from "@/shared/ui/loaders/SkeletonComponent/SkeletonComponent";
+import { ButtonComponent } from "@/shared/ui";
+import { DividerComponent } from "@/shared/ui";
+import { SkeletonComponent } from "@/shared/ui";
 
 import styles from "./TopNewsContent.module.scss";
 
