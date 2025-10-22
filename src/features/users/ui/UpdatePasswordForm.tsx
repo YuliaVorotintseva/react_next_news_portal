@@ -23,6 +23,7 @@ import { InputPasswordComponent } from "@/shared/ui";
 import { ButtonComponent } from "@/shared/ui";
 
 import styles from "./Form.module.scss";
+import { ROUTES } from "@/shared/config/routes";
 
 export const UpdatePasswordForm: FC = () => {
   const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
@@ -85,7 +86,7 @@ export const UpdatePasswordForm: FC = () => {
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
-        <BackButton onClick={() => router.back()} />
+        <BackButton onClick={() => router.replace(ROUTES.NEWS)} />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Пароль</h1>

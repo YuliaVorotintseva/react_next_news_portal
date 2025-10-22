@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { IconButtonComponent } from "../IconButtonComponent/IconButtonComponent";
+import { IconButtonComponent } from "../..";
 import { BackIcon } from "@/shared/assets/icons/BackIcon";
 
 import styles from "./BackButton.module.scss";

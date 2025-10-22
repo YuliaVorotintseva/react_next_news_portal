@@ -1,3 +1,5 @@
+"use client";
+
 import { ComponentType } from "react";
 
 import Button, { ButtonProps } from "components/buttons/button/button";
