@@ -1,4 +1,4 @@
-import SignUpForm from "@/features/users/ui/SignUpForm";
+import SignUpForm from "@/features/users/signup";
 
 const SignUpPage = () => {
   return <SignUpForm />;

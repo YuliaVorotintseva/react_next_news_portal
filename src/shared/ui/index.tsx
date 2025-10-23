@@ -7,10 +7,8 @@ import IconButton, {
   IconButtonProps,
 } from "components/buttons/icon-button/icon-button";
 import { Divider, DividerProps } from "components/divider/divider";
-import {
-  BaseInput,
-  BaseInputProps,
-} from "components/inputs/base-input/base-input";
+import { InputDefault } from "components/inputs/input-default/input-default";
+import { BaseInputProps } from "components/inputs/base-input/base-input";
 import { InputPassword } from "components/inputs/input-password/input-password";
 import Link, { LinkProps } from "components/link/link";
 import { Skeleton, SkeletonProps } from "components/skeleton/skeleton";
@@ -22,7 +20,8 @@ export const IconButtonComponent = IconButton as ComponentType<IconButtonProps>;
 
 export const DividerComponent = Divider as ComponentType<DividerProps>;
 
-export const BaseInputComponent = BaseInput as ComponentType<BaseInputProps>;
+export const InputDefaultComponent =
+  InputDefault as ComponentType<BaseInputProps>;
 
 export const InputPasswordComponent =
   InputPassword as ComponentType<BaseInputProps>;

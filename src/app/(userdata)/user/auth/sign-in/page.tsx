@@ -1,4 +1,4 @@
-import SignInForm from "@/features/users/ui/SignInForm";
+import SignInForm from "@/features/users/signin";
 
 const SignInPage = () => {
   return <SignInForm />;
