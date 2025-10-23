@@ -1,62 +1,29 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider } from "react-hook-form";
 
+import {
+  ButtonComponent,
+  InputDefaultComponent,
+  InputPasswordComponent,
+} from "@/shared/ui";
 import { ROUTES } from "@/shared/config/routes";
 import { ENDPOINTS } from "@/shared/config/endpoints";
-import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
-import {
-  defaultSignUpValues,
-  SignUpFormData,
-  SignUpFormResolver,
-} from "./form-resolver";
+import { useSignUpActions } from "../model/useSignUpActions";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import { SignInRequestDTO } from "@/shared/types/api/generated";
-import { BaseInputComponent } from "@/shared/ui";
-import { InputPasswordComponent } from "@/shared/ui";
-import { ButtonComponent } from "@/shared/ui";
 
-import styles from "./Form.module.scss";
-import {
-  CookieService,
-  CookieServiceKeys,
-} from "@/shared/services/CookiesService";
+import styles from "../../styles/Form.module.scss";
 
-const SignUpForm: FC = () => {
-  const [signUpError, setSignUpError] = useState<string | null>(null);
+export const SignUpForm: FC = () => {
   const router = useRouter();
-  const [signUp] = useSignUpMutation();
-  const methods = useForm<SignUpFormData>({
-    defaultValues: defaultSignUpValues,
-    resolver: SignUpFormResolver,
-    mode: "onBlur",
-  });
+  const { methods, onSubmit, signUpError } = useSignUpActions();
   const {
     control,
     handleSubmit,
     formState: { errors },
   } = methods;
-
-  const onSubmit = async (input: SignInRequestDTO & { confirm: string }) => {
-    try {
-      setSignUpError(null);
-
-      const { data } = await signUp(input);
-      if (!data) {
-        throw new Error("Регистрация не выполнена");
-      }
-
-      CookieService.set(CookieServiceKeys.ACCESS_TOKEN, data.accessToken);
-      CookieService.set(CookieServiceKeys.REFRESH_TOKEN, data.refreshToken);
-
-      router.replace(ROUTES.NEWS);
-    } catch (error: unknown) {
-      console.log(error);
-      setSignUpError("Пароли не совпадают");
-    }
-  };
 
   return (
     <div className={styles.auth}>
@@ -73,7 +40,7 @@ const SignUpForm: FC = () => {
                 control={control}
                 render={({ field }) => (
                   <div>
-                    <BaseInputComponent
+                    <InputDefaultComponent
                       {...field}
                       label={"Логин"}
                       placeholder={"Введите логин"}
@@ -137,5 +104,3 @@ const SignUpForm: FC = () => {
     </div>
   );
 };
-
-export default SignUpForm;

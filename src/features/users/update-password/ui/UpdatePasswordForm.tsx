@@ -1,92 +1,37 @@
 "use client";
 
 import { FC, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider } from "react-hook-form";
 
-import {
-  useGetMeQuery,
-  useUpdateProfileMutation,
-} from "@/shared/store/api/UsersAPI";
+import { ButtonComponent, InputPasswordComponent } from "@/shared/ui";
 import { Alert } from "@/shared/ui/alerts/Alert";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import {
-  defaultUpdatePasswordValues,
-  UpdatePasswordFormData,
-  UpdatePasswordFormResolver,
-} from "./form-resolver";
-import {
-  UserUpdatePasswordDTO,
-  UserUpdateRequestDTO,
-} from "@/shared/types/api/generated";
-import { InputPasswordComponent } from "@/shared/ui";
-import { ButtonComponent } from "@/shared/ui";
+import { useUpdatePasswordActions } from "../model/useUpdatePasswordActions";
 
-import styles from "./Form.module.scss";
-import { ROUTES } from "@/shared/config/routes";
+import styles from "../../styles/Form.module.scss";
 
-export const UpdatePasswordForm: FC = () => {
-  const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
-    null,
-  );
+type UpdatePasswordFormProps = {
+  onClick: () => void;
+};
+
+export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
+  onClick,
+}) => {
   const [isOpenAlert, setIsOpenAlert] = useState(false);
-  const [alertData, setAlertData] = useState<{
-    text: string;
-    isSuccess: boolean;
-  }>({ text: "Данные успешно изменены", isSuccess: true });
-  const router = useRouter();
-  const { data: user } = useGetMeQuery();
-  const [updateProfile] = useUpdateProfileMutation();
-  const methods = useForm<UpdatePasswordFormData>({
-    defaultValues: defaultUpdatePasswordValues,
-    resolver: UpdatePasswordFormResolver,
-    mode: "onBlur",
-  });
+  const { methods, onSubmit, updatePasswordError, alertData } =
+    useUpdatePasswordActions({
+      onOpenAlert: () => setIsOpenAlert(true),
+    });
   const {
     control,
     handleSubmit,
     formState: { errors },
   } = methods;
 
-  const onSubmit = async (input: UpdatePasswordFormData) => {
-    let errorMessage = "Не удалось обновить пароль";
-    try {
-      setUpdatePasswordError(null);
-
-      if (input.confirmNewPassword !== input.newPassword) {
-        errorMessage = "Вы не подтвердили новый пароль";
-        throw new Error(errorMessage);
-      }
-
-      const updatePasswordData: UserUpdatePasswordDTO = {
-        password: input.currentPassword,
-        newPassword: input.newPassword,
-      };
-
-      const updateData: UserUpdateRequestDTO = {
-        username: user?.username,
-        passwordData: updatePasswordData,
-      };
-
-      const { data } = await updateProfile(updateData);
-      if (!data) {
-        throw new Error(errorMessage);
-      }
-
-      setAlertData({ text: "Пароль изменен", isSuccess: true });
-    } catch (error: unknown) {
-      console.log(error);
-      setUpdatePasswordError(errorMessage);
-      setAlertData({ text: "Не удалось сохранить пароль", isSuccess: false });
-    } finally {
-      setIsOpenAlert(true);
-    }
-  };
-
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
-        <BackButton onClick={() => router.replace(ROUTES.NEWS)} />
+        <BackButton onClick={onClick} />
         <FormProvider {...methods}>
           <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
             <h1 className={styles.form__title}>Пароль</h1>
@@ -148,6 +93,11 @@ export const UpdatePasswordForm: FC = () => {
                   </div>
                 )}
               />
+              {errors.confirmNewPassword && (
+                <span className={styles.error__special}>
+                  {errors.confirmNewPassword.message}
+                </span>
+              )}
               {updatePasswordError && (
                 <span className={styles.error}>{updatePasswordError}</span>
               )}

@@ -1,62 +1,27 @@
 "use client";
 
-import { FC, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { FC } from "react";
+import { Controller, FormProvider } from "react-hook-form";
 
 import { ROUTES } from "@/shared/config/routes";
 import { ENDPOINTS } from "@/shared/config/endpoints";
-import { useSignInMutation } from "@/shared/store/api/AuthAPI";
+import { useSignInActions } from "../model/useSignInActions";
 import {
-  defaultSignInValues,
-  ProfileFormData,
-  ProfileFormResolver,
-} from "./form-resolver";
-import { SignInRequestDTO } from "@/shared/types/api/generated";
-import { BaseInputComponent } from "@/shared/ui";
-import { InputPasswordComponent } from "@/shared/ui";
-import { ButtonComponent } from "@/shared/ui";
-import { LinkComponent } from "@/shared/ui";
+  ButtonComponent,
+  InputDefaultComponent,
+  InputPasswordComponent,
+  LinkComponent,
+} from "@/shared/ui";
 
-import styles from "./Form.module.scss";
-import {
-  CookieService,
-  CookieServiceKeys,
-} from "@/shared/services/CookiesService";
+import styles from "../../styles/Form.module.scss";
 
-const SignInForm: FC = () => {
-  const [signInError, setSignInError] = useState<string | null>(null);
-  const router = useRouter();
-  const [signIn] = useSignInMutation();
-  const methods = useForm<ProfileFormData>({
-    defaultValues: defaultSignInValues,
-    resolver: ProfileFormResolver,
-    mode: "onBlur",
-  });
+export const SignInForm: FC = () => {
+  const { methods, onSubmit, signInError } = useSignInActions();
   const {
     control,
     handleSubmit,
     formState: { errors },
   } = methods;
-
-  const onSubmit = async (input: SignInRequestDTO) => {
-    try {
-      setSignInError(null);
-
-      const { data } = await signIn(input);
-      if (!data) {
-        throw new Error("Авторизация не выполнена");
-      }
-
-      CookieService.set(CookieServiceKeys.ACCESS_TOKEN, data.accessToken);
-      CookieService.set(CookieServiceKeys.REFRESH_TOKEN, data.refreshToken);
-
-      router.replace(ROUTES.NEWS);
-    } catch (error: unknown) {
-      console.log(error);
-      setSignInError("Неправильный логин или пароль");
-    }
-  };
 
   return (
     <div className={styles.auth}>
@@ -69,7 +34,7 @@ const SignInForm: FC = () => {
               control={control}
               render={({ field }) => (
                 <div>
-                  <BaseInputComponent
+                  <InputDefaultComponent
                     {...field}
                     label={"Логин"}
                     placeholder={"Введите логин"}
@@ -121,5 +86,3 @@ const SignInForm: FC = () => {
     </div>
   );
 };
-
-export default SignInForm;

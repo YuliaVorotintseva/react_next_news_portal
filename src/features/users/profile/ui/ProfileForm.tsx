@@ -2,69 +2,36 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider } from "react-hook-form";
 
+import {
+  ButtonComponent,
+  InputDefaultComponent,
+  InputPasswordComponent,
+} from "@/shared/ui";
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
-import {
-  defaultProfileValues,
-  ProfileFormData,
-  ProfileFormResolver,
-} from "./form-resolver";
-import { UserUpdateRequestDTO } from "@/shared/types/api/generated";
-import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
+import { useProfileActions } from "../model/useProfileActions";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
-import { ButtonComponent } from "@/shared/ui";
-import { BaseInputComponent } from "@/shared/ui";
-import { InputPasswordComponent } from "@/shared/ui";
 
-import styles from "./Form.module.scss";
+import styles from "../../styles/Form.module.scss";
 
 type ProfileFormProps = {
   onClick: () => void;
 };
 
 export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
-  const [updateProfileError, setUpdateProfileError] = useState<string | null>(
-    null,
-  );
   const [isOpenAlert, setIsOpenAlert] = useState(false);
-  const [alertData, setAlertData] = useState<{
-    text: string;
-    isSuccess: boolean;
-  }>({ text: "Данные успешно изменены", isSuccess: true });
   const router = useRouter();
-  const [updateProfile] = useUpdateProfileMutation();
-  const methods = useForm<ProfileFormData>({
-    defaultValues: defaultProfileValues,
-    resolver: ProfileFormResolver,
-    mode: "onBlur",
-  });
+  const { methods, onSubmit, alertData, updateProfileError } =
+    useProfileActions({
+      onOpenAlert: () => setIsOpenAlert(true),
+    });
   const {
     control,
     handleSubmit,
     formState: { dirtyFields, errors },
   } = methods;
-
-  const onSubmit = async (input: UserUpdateRequestDTO) => {
-    let errorMessage = "Авторизация не выполнена";
-    try {
-      const { data } = await updateProfile(input);
-
-      if (!data) {
-        errorMessage = "Не удалось обновить данные профиля";
-        throw new Error(errorMessage);
-      }
-
-      setAlertData({ text: "Логин изменен", isSuccess: true });
-    } catch (error: unknown) {
-      console.log(error);
-      setUpdateProfileError(errorMessage);
-      setAlertData({ text: "Не удалось изменить логин", isSuccess: false });
-    } finally {
-      setIsOpenAlert(true);
-    }
-  };
 
   return (
     <div className={styles.auth}>
@@ -80,7 +47,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                   control={control}
                   render={({ field }) => (
                     <div>
-                      <BaseInputComponent
+                      <InputDefaultComponent
                         {...field}
                         label={"Логин"}
                         placeholder={"Введите логин"}
