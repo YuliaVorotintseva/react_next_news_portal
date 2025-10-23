@@ -43,33 +43,36 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
     data && data.results && setCurrentNews(data.results);
   }, [forLastWeek]);
 
+  if (!currentNews) {
+    return (
+      <div className={styles.info}>
+        <span>Новости не найдены</span>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.news__list}>
-      {(currentNews &&
-        currentNews.map((news, index) => (
-          <div key={index} className={styles.news__item_short}>
-            <div className={styles.news__header}>
-              <div className={styles.header__info}>
-                <div className={styles.header__title}>
-                  <h3>{news?.title}</h3>
-                </div>
-                <p>{getFormattedDate(news?.createdAt.toString())}</p>
+      {currentNews.map((news, index) => (
+        <div key={index} className={styles.news__item_short}>
+          <div className={styles.news__header}>
+            <div className={styles.header__info}>
+              <div className={styles.header__title}>
+                <h3>{news?.title}</h3>
               </div>
-              <div className={styles.header__description}>
-                <p>{news?.shortDescription}</p>
-                <LinkComponent
-                  text="Читать больше"
-                  href={`${ROUTES.NEWS}/${news.id}`}
-                />
-              </div>
+              <p>{getFormattedDate(news?.createdAt.toString())}</p>
             </div>
-            <img src={news.imageUrl || undefined} alt={news.title} />
+            <div className={styles.header__description}>
+              <p>{news?.shortDescription}</p>
+              <LinkComponent
+                text="Читать больше"
+                href={`${ROUTES.NEWS}/${news.id}`}
+              />
+            </div>
           </div>
-        ))) ?? (
-        <div className={styles.info}>
-          <span>Новости не найдены</span>
+          <img src={news.imageUrl || undefined} alt={news.title} />
         </div>
-      )}
+      ))}
 
       {isFetching && <div>Загрузка дополнительных новостей...</div>}
 

@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 
-import { ProfileForm } from "@/features/users/ui/ProfileForm";
-import { UpdatePasswordForm } from "@/features/users/ui/UpdatePasswordForm";
+import ProfileForm from "@/features/users/profile";
+import UpdatePasswordForm from "@/features/users/update-password";
 
 const ProfilePage = () => {
   const [isUpdatePassword, setIsUpdatePassword] = useState(false);
 
+  const handleOnClick = () => setIsUpdatePassword((prevState) => !prevState);
+
   return isUpdatePassword ? (
-    <UpdatePasswordForm />
+    <UpdatePasswordForm onClick={handleOnClick} />
   ) : (
-    <ProfileForm
-      onClick={() => setIsUpdatePassword((prevState) => !prevState)}
-    />
+    <ProfileForm onClick={handleOnClick} />
   );
 };
 
