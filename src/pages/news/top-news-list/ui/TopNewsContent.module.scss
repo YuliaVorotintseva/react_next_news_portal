@@ -1,0 +1,42 @@
+$bg-color: var(--background-main-color);
+$text-teritary-color: var(--text-teritary-color);
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 31.9vw;
+  padding: 32px 24px;
+  border-radius: 20px;
+  background-color: $bg-color;
+}
+
+.news__item {
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.item__header span {
+  color: $text-teritary-color;
+  font-weight: 400;
+}
+
+.header__title,
+.item__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__title {
+  width: 18vw;
+}
