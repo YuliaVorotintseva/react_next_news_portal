@@ -30,7 +30,7 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const {
     control,
     handleSubmit,
-    formState: { dirtyFields, errors },
+    formState: { dirtyFields },
   } = methods;
 
   return (
@@ -45,19 +45,13 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 <Controller
                   name="username"
                   control={control}
-                  render={({ field }) => (
-                    <div>
-                      <InputDefaultComponent
-                        {...field}
-                        label={"Логин"}
-                        placeholder={"Введите логин"}
-                      />
-                      {errors.username && (
-                        <span className={styles.error__special}>
-                          {errors.username.message}
-                        </span>
-                      )}
-                    </div>
+                  render={({ field, fieldState: { error } }) => (
+                    <InputDefaultComponent
+                      {...field}
+                      label={"Логин"}
+                      placeholder={"Введите логин"}
+                      errorMessage={error?.message}
+                    />
                   )}
                 />
                 {dirtyFields.username && (
@@ -76,20 +70,14 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 <Controller
                   name="password"
                   control={control}
-                  render={({ field }) => (
-                    <div>
-                      <InputPasswordComponent
-                        {...field}
-                        label={"Пароль"}
-                        placeholder={"Введите пароль"}
-                        contentLeft={<></>}
-                      />
-                      {errors.password && (
-                        <span className={styles.error__special}>
-                          {errors.password.message}
-                        </span>
-                      )}
-                    </div>
+                  render={({ field, fieldState: { error } }) => (
+                    <InputPasswordComponent
+                      {...field}
+                      label={"Пароль"}
+                      placeholder={"Введите пароль"}
+                      contentLeft={<></>}
+                      errorMessage={error?.message}
+                    />
                   )}
                 />
                 <div>

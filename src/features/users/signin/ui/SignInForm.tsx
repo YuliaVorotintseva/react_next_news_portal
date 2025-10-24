@@ -17,11 +17,7 @@ import styles from "../../styles/Form.module.scss";
 
 export const SignInForm: FC = () => {
   const { methods, onSubmit, signInError } = useSignInActions();
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = methods;
+  const { control, handleSubmit } = methods;
 
   return (
     <div className={styles.auth}>
@@ -32,38 +28,26 @@ export const SignInForm: FC = () => {
             <Controller
               name="username"
               control={control}
-              render={({ field }) => (
-                <div>
-                  <InputDefaultComponent
-                    {...field}
-                    label={"Логин"}
-                    placeholder={"Введите логин"}
-                  />
-                  {errors.username && (
-                    <span className={styles.error__special}>
-                      {errors.username.message}
-                    </span>
-                  )}
-                </div>
+              render={({ field, fieldState: { error } }) => (
+                <InputDefaultComponent
+                  {...field}
+                  label={"Логин"}
+                  placeholder={"Введите логин"}
+                  errorMessage={error?.message}
+                />
               )}
             />
             <Controller
               name="password"
               control={control}
-              render={({ field }) => (
-                <>
-                  <InputPasswordComponent
-                    {...field}
-                    label={"Пароль"}
-                    placeholder={"Введите пароль"}
-                    contentLeft={<></>}
-                  />
-                  {errors.password && (
-                    <span className={styles.error__special}>
-                      {errors.password.message}
-                    </span>
-                  )}
-                </>
+              render={({ field, fieldState: { error } }) => (
+                <InputPasswordComponent
+                  {...field}
+                  label={"Пароль"}
+                  placeholder={"Введите пароль"}
+                  contentLeft={<></>}
+                  errorMessage={error?.message}
+                />
               )}
             />
           </div>

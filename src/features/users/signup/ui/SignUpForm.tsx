@@ -19,11 +19,7 @@ import styles from "../../styles/Form.module.scss";
 export const SignUpForm: FC = () => {
   const router = useRouter();
   const { methods, onSubmit, signUpError } = useSignUpActions();
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = methods;
+  const { control, handleSubmit } = methods;
 
   return (
     <div className={styles.auth}>
@@ -38,57 +34,39 @@ export const SignUpForm: FC = () => {
               <Controller
                 name="username"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputDefaultComponent
-                      {...field}
-                      label={"Логин"}
-                      placeholder={"Введите логин"}
-                    />
-                    {errors.username && (
-                      <span className={styles.error__special}>
-                        {errors.username.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputDefaultComponent
+                    {...field}
+                    label={"Логин"}
+                    placeholder={"Введите логин"}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
               <Controller
                 name="password"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Пароль"}
-                      placeholder={"Введите пароль"}
-                      contentLeft={<></>}
-                    />
-                    {errors.password && (
-                      <span className={styles.error__special}>
-                        {errors.password.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputPasswordComponent
+                    {...field}
+                    label={"Пароль"}
+                    placeholder={"Введите пароль"}
+                    contentLeft={<></>}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
               <Controller
                 name="confirm"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Подтвердить пароль"}
-                      placeholder={"Введите пароль еще раз"}
-                      contentLeft={<></>}
-                    />
-                    {errors.confirm && (
-                      <span className={styles.error__special}>
-                        {errors.confirm.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputPasswordComponent
+                    {...field}
+                    label={"Подтвердить пароль"}
+                    placeholder={"Введите пароль еще раз"}
+                    contentLeft={<></>}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
             </div>

@@ -22,11 +22,7 @@ export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
     useUpdatePasswordActions({
       onOpenAlert: () => setIsOpenAlert(true),
     });
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = methods;
+  const { control, handleSubmit } = methods;
 
   return (
     <div className={styles.auth}>
@@ -39,65 +35,42 @@ export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
               <Controller
                 name="currentPassword"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Текущий пароль"}
-                      placeholder={"Введите текущий пароль"}
-                      contentLeft={<></>}
-                    />
-                    {errors.currentPassword && (
-                      <span className={styles.error__special}>
-                        {errors.currentPassword.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputPasswordComponent
+                    {...field}
+                    label={"Текущий пароль"}
+                    placeholder={"Введите текущий пароль"}
+                    contentLeft={<></>}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
               <Controller
                 name="newPassword"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Новый пароль"}
-                      placeholder={"Введите новый пароль"}
-                      contentLeft={<></>}
-                    />
-                    {errors.newPassword && (
-                      <span className={styles.error__special}>
-                        {errors.newPassword.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputPasswordComponent
+                    {...field}
+                    label={"Новый пароль"}
+                    placeholder={"Введите новый пароль"}
+                    contentLeft={<></>}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
               <Controller
                 name="confirmNewPassword"
                 control={control}
-                render={({ field }) => (
-                  <div>
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Подтвердите новый пароль"}
-                      placeholder={"Введите новый пароль еще раз"}
-                      contentLeft={<></>}
-                    />
-                    {errors.confirmNewPassword && (
-                      <span className={styles.error__special}>
-                        {errors.confirmNewPassword.message}
-                      </span>
-                    )}
-                  </div>
+                render={({ field, fieldState: { error } }) => (
+                  <InputPasswordComponent
+                    {...field}
+                    label={"Подтвердите новый пароль"}
+                    placeholder={"Введите новый пароль еще раз"}
+                    contentLeft={<></>}
+                    errorMessage={error?.message}
+                  />
                 )}
               />
-              {errors.confirmNewPassword && (
-                <span className={styles.error__special}>
-                  {errors.confirmNewPassword.message}
-                </span>
-              )}
               {updatePasswordError && (
                 <span className={styles.error}>{updatePasswordError}</span>
               )}
