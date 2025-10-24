@@ -82,13 +82,13 @@ $message-font-text: var(--font-text-small);
   color: var(--text-teritary-color);
 }
 
-.input__with_info{
+.input__with_info {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 4px;
 }
 
-.btn__change{
+.btn__change {
   align-self: center;
 }

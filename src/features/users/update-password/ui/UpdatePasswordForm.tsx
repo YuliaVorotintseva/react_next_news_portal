@@ -1,6 +1,7 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC } from "react";
+import { toast, ToastContainer } from "react-toastify";
 import { Controller, FormProvider } from "react-hook-form";
 
 import { ButtonComponent, InputPasswordComponent } from "@/shared/ui";
@@ -17,11 +18,11 @@ type UpdatePasswordFormProps = {
 export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
   onClick,
 }) => {
-  const [isOpenAlert, setIsOpenAlert] = useState(false);
-  const { methods, control, onSubmit, updatePasswordError, alertData } =
-    useUpdatePasswordActions({
-      onOpenAlert: () => setIsOpenAlert(true),
-    });
+  const handleOpenToast = (text: string, isSuccess: boolean) =>
+    toast(<Alert text={text} isSuccess={isSuccess} />, { autoClose: false });
+
+  const { methods, control, onSubmit, updatePasswordError } =
+    useUpdatePasswordActions({ onOpenToast: handleOpenToast });
 
   return (
     <div className={styles.auth}>
@@ -83,13 +84,7 @@ export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
           </form>
         </FormProvider>
       </div>
-      {isOpenAlert && (
-        <Alert
-          text={alertData.text}
-          isSuccess={alertData.isSuccess}
-          onClick={() => setIsOpenAlert(false)}
-        />
-      )}
+      <ToastContainer />
     </div>
   );
 };

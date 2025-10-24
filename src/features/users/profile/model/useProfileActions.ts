@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
@@ -9,9 +9,9 @@ import {
 } from "../lib/form-resolver";
 
 export const useProfileActions = ({
-  onOpenAlert,
+  onOpenToast,
 }: {
-  onOpenAlert: () => void;
+  onOpenToast: (text: string, isSuccess: boolean) => ReactNode;
 }) => {
   const [updateProfileError, setUpdateProfileError] = useState<string | null>(
     null,
@@ -36,22 +36,20 @@ export const useProfileActions = ({
   } = methods;
 
   const onSubmit = handleSubmit(async (input) => {
-    let errorMessage = "Авторизация не выполнена";
     try {
       const { data } = await updateProfile(input);
 
       if (!data) {
-        errorMessage = "Не удалось обновить данные профиля";
-        throw new Error(errorMessage);
+        throw new Error("Не удалось обновить данные профиля");
       }
 
       setAlertData({ text: "Логин изменен", isSuccess: true });
     } catch (error: unknown) {
       console.log(error);
-      setUpdateProfileError(errorMessage);
+      setUpdateProfileError("Авторизация не выполнена");
       setAlertData({ text: "Не удалось изменить логин", isSuccess: false });
     } finally {
-      onOpenAlert();
+      onOpenToast(alertData.text, alertData.isSuccess);
     }
   });
 
@@ -61,6 +59,5 @@ export const useProfileActions = ({
     dirtyFields,
     onSubmit,
     updateProfileError,
-    alertData,
   };
 };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -16,9 +16,9 @@ import {
 } from "@/shared/store/api/UsersAPI";
 
 export const useUpdatePasswordActions = ({
-  onOpenAlert,
+  onOpenToast,
 }: {
-  onOpenAlert: () => void;
+  onOpenToast: (text: string, isSuccess: boolean) => ReactNode;
 }) => {
   const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
     null,
@@ -64,9 +64,9 @@ export const useUpdatePasswordActions = ({
       setUpdatePasswordError(errorMessage);
       setAlertData({ text: "Не удалось сохранить пароль", isSuccess: false });
     } finally {
-      onOpenAlert();
+      onOpenToast(alertData.text, alertData.isSuccess);
     }
   });
 
-  return { updatePasswordError, alertData, methods, control, onSubmit };
+  return { updatePasswordError, methods, control, onSubmit };
 };
