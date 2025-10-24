@@ -18,18 +18,17 @@ export const UpdatePasswordForm: FC<UpdatePasswordFormProps> = ({
   onClick,
 }) => {
   const [isOpenAlert, setIsOpenAlert] = useState(false);
-  const { methods, onSubmit, updatePasswordError, alertData } =
+  const { methods, control, onSubmit, updatePasswordError, alertData } =
     useUpdatePasswordActions({
       onOpenAlert: () => setIsOpenAlert(true),
     });
-  const { control, handleSubmit } = methods;
 
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
         <BackButton onClick={onClick} />
         <FormProvider {...methods}>
-          <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
+          <form className={styles.auth__form} onSubmit={onSubmit}>
             <h1 className={styles.form__title}>Пароль</h1>
             <div className={styles.form__inputs}>
               <Controller

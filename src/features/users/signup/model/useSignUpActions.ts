@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 
 import { ROUTES } from "@/shared/config/routes";
 import { useSignUpMutation } from "@/shared/store/api/AuthAPI";
-import { SignUpRequestDTO } from "@/shared/types/api/generated";
 import {
   CookieService,
   CookieServiceKeys,
@@ -19,13 +18,16 @@ export const useSignUpActions = () => {
   const router = useRouter();
   const [signUpError, setSignUpError] = useState<string | null>(null);
   const [signUp] = useSignUpMutation();
+
   const methods = useForm<SignUpFormData>({
     defaultValues: defaultSignUpValues,
     resolver: SignUpFormResolver,
     mode: "onBlur",
   });
 
-  const onSubmit = async (input: SignUpRequestDTO & { confirm: string }) => {
+  const { handleSubmit, control } = methods;
+
+  const onSubmit = handleSubmit(async (input) => {
     try {
       setSignUpError(null);
 
@@ -40,9 +42,9 @@ export const useSignUpActions = () => {
       router.replace(ROUTES.NEWS);
     } catch (error: unknown) {
       console.log(error);
-      setSignUpError("Пароли не совпадают");
+      setSignUpError("Регистрация не выполнена");
     }
-  };
+  });
 
-  return { methods, onSubmit, signUpError };
+  return { methods, control, onSubmit, signUpError };
 };

@@ -18,8 +18,7 @@ import styles from "../../styles/Form.module.scss";
 
 export const SignUpForm: FC = () => {
   const router = useRouter();
-  const { methods, onSubmit, signUpError } = useSignUpActions();
-  const { control, handleSubmit } = methods;
+  const { methods, control, onSubmit, signUpError } = useSignUpActions();
 
   return (
     <div className={styles.auth}>
@@ -28,7 +27,7 @@ export const SignUpForm: FC = () => {
           onClick={() => router.replace(`${ROUTES.AUTH}${ENDPOINTS.SIGN_IN}`)}
         />
         <FormProvider {...methods}>
-          <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
+          <form className={styles.auth__form} onSubmit={onSubmit}>
             <h1 className={styles.form__title}>Создать аккаунт</h1>
             <div className={styles.form__inputs}>
               <Controller

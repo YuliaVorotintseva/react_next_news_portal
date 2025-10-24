@@ -36,7 +36,9 @@ export const useUpdatePasswordActions = ({
     mode: "onBlur",
   });
 
-  const onSubmit = async (input: UpdatePasswordFormData) => {
+  const { handleSubmit, control } = methods;
+
+  const onSubmit = handleSubmit(async (input) => {
     const errorMessage = "Не удалось обновить пароль";
     try {
       setUpdatePasswordError(null);
@@ -64,7 +66,7 @@ export const useUpdatePasswordActions = ({
     } finally {
       onOpenAlert();
     }
-  };
+  });
 
-  return { updatePasswordError, alertData, methods, onSubmit };
+  return { updatePasswordError, alertData, methods, control, onSubmit };
 };

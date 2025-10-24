@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
-import { UserUpdateRequestDTO } from "@/shared/types/api/generated";
 import {
   defaultProfileValues,
   ProfileFormData,
@@ -18,17 +17,25 @@ export const useProfileActions = ({
     null,
   );
   const [updateProfile] = useUpdateProfileMutation();
+
   const [alertData, setAlertData] = useState<{
     text: string;
     isSuccess: boolean;
   }>({ text: "Данные успешно изменены", isSuccess: true });
+
   const methods = useForm<ProfileFormData>({
     defaultValues: defaultProfileValues,
     resolver: ProfileFormResolver,
     mode: "onBlur",
   });
 
-  const onSubmit = async (input: UserUpdateRequestDTO) => {
+  const {
+    handleSubmit,
+    control,
+    formState: { dirtyFields },
+  } = methods;
+
+  const onSubmit = handleSubmit(async (input) => {
     let errorMessage = "Авторизация не выполнена";
     try {
       const { data } = await updateProfile(input);
@@ -46,7 +53,14 @@ export const useProfileActions = ({
     } finally {
       onOpenAlert();
     }
-  };
+  });
 
-  return { methods, onSubmit, updateProfileError, alertData };
+  return {
+    methods,
+    control,
+    dirtyFields,
+    onSubmit,
+    updateProfileError,
+    alertData,
+  };
 };

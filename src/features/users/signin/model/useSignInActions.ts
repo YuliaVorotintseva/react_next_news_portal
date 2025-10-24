@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 
 import { ROUTES } from "@/shared/config/routes";
 import { useSignInMutation } from "@/shared/store/api/AuthAPI";
-import { SignInRequestDTO } from "@/shared/types/api/generated";
 import {
   CookieService,
   CookieServiceKeys,
@@ -19,13 +18,16 @@ export const useSignInActions = () => {
   const [signInError, setSignInError] = useState<string | null>(null);
   const router = useRouter();
   const [signIn] = useSignInMutation();
+
   const methods = useForm<SignInFormData>({
     defaultValues: defaultSignInValues,
     resolver: SignInFormResolver,
     mode: "onBlur",
   });
 
-  const onSubmit = async (input: SignInRequestDTO) => {
+  const { handleSubmit, control } = methods;
+
+  const onSubmit = handleSubmit(async (input) => {
     try {
       setSignInError(null);
 
@@ -42,7 +44,7 @@ export const useSignInActions = () => {
       console.log(error);
       setSignInError("Неправильный логин или пароль");
     }
-  };
+  });
 
-  return { onSubmit, methods, signInError };
+  return { onSubmit, control, methods, signInError };
 };

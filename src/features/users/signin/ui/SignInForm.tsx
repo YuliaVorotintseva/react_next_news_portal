@@ -16,13 +16,12 @@ import {
 import styles from "../../styles/Form.module.scss";
 
 export const SignInForm: FC = () => {
-  const { methods, onSubmit, signInError } = useSignInActions();
-  const { control, handleSubmit } = methods;
+  const { methods, control, onSubmit, signInError } = useSignInActions();
 
   return (
     <div className={styles.auth}>
       <FormProvider {...methods}>
-        <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
+        <form className={styles.auth__form} onSubmit={onSubmit}>
           <h1 className={styles.form__title}>Вход</h1>
           <div className={styles.form__inputs}>
             <Controller

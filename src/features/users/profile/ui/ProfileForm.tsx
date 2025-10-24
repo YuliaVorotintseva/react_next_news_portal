@@ -23,22 +23,23 @@ type ProfileFormProps = {
 export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const [isOpenAlert, setIsOpenAlert] = useState(false);
   const router = useRouter();
-  const { methods, onSubmit, alertData, updateProfileError } =
-    useProfileActions({
-      onOpenAlert: () => setIsOpenAlert(true),
-    });
   const {
+    methods,
     control,
-    handleSubmit,
-    formState: { dirtyFields },
-  } = methods;
+    dirtyFields,
+    onSubmit,
+    alertData,
+    updateProfileError,
+  } = useProfileActions({
+    onOpenAlert: () => setIsOpenAlert(true),
+  });
 
   return (
     <div className={styles.auth}>
       <div className={styles.auth__wrapper}>
         <BackButton onClick={() => router.replace(ROUTES.NEWS)} />
         <FormProvider {...methods}>
-          <form className={styles.auth__form} onSubmit={handleSubmit(onSubmit)}>
+          <form className={styles.auth__form} onSubmit={onSubmit}>
             <h1 className={styles.form__title}>Личные данные</h1>
             <div className={styles.form__inputs}>
               <div className={styles.update__field}>
