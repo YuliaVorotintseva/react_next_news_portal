@@ -2,6 +2,7 @@
 
 import { FC, useState } from "react";
 import { useRouter } from "next/navigation";
+import { format, parseISO } from "date-fns";
 import { Controller, FormProvider } from "react-hook-form";
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/shared/ui";
 import { ROUTES } from "@/shared/config/routes";
 import { Alert } from "@/shared/ui/alerts/Alert";
+import { useGetMeQuery } from "@/shared/store/api/UsersAPI";
 import { useProfileActions } from "../model/useProfileActions";
 import { BackButton } from "@/shared/ui/buttons/BackButton/BackButton";
 
@@ -22,6 +24,7 @@ type ProfileFormProps = {
 
 export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const [isOpenAlert, setIsOpenAlert] = useState(false);
+  const { data: user } = useGetMeQuery();
   const router = useRouter();
   const {
     methods,
@@ -71,17 +74,23 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 <Controller
                   name="password"
                   control={control}
-                  render={({ field, fieldState: { error } }) => (
-                    <InputPasswordComponent
-                      {...field}
-                      label={"Пароль"}
-                      placeholder={"Введите пароль"}
-                      contentLeft={<></>}
-                      errorMessage={error?.message}
-                    />
+                  render={({ field }) => (
+                    <div className={styles.input__with_info}>
+                      <InputPasswordComponent
+                        {...field}
+                        label={"Пароль"}
+                        value={"Password123!"}
+                        contentLeft={<></>}
+                        disabled
+                      />
+                      <span className={styles.message}>
+                        {user &&
+                          `Изменен ${format(parseISO(user.updatedAt), "d.MM.yy")}`}
+                      </span>
+                    </div>
                   )}
                 />
-                <div>
+                <div className={styles.btn__change}>
                   <ButtonComponent
                     size="small"
                     text="Изменить"

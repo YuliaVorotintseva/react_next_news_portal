@@ -3,7 +3,7 @@ $bg-secondary-color: var(--background-secondary-color);
 $btn-main-color: var(--control-main-color);
 $btn-hover-color: var(--control-hover-color);
 $btn-pressed-color: var(--control-pressed-color);
-$error-font-text: var(--font-text-small);
+$message-font-text: var(--font-text-small);
 
 .auth {
   display: flex;
@@ -73,11 +73,22 @@ $error-font-text: var(--font-text-small);
 }
 
 .error {
-  font-size: $error-font-text;
+  font-size: $message-font-text;
   color: var(--incorrect-value-color);
 }
 
-.error__special {
-  font-size: $error-font-text;
+.message {
+  font-size: $message-font-text;
   color: var(--text-teritary-color);
+}
+
+.input__with_info{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.btn__change{
+  align-self: center;
 }
