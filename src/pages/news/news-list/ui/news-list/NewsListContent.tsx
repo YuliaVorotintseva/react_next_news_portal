@@ -7,10 +7,7 @@ import { LinkComponent } from "@/shared/ui";
 import { getFormattedDate } from "@/shared/utils/getFormattedDate";
 import { useGetManyNewsQuery } from "@/shared/store/api/NewsAPI";
 import { useHandleScroll } from "@/shared/hooks/useHandleScroll";
-import {
-  GetNewsResponseDTO,
-  NewsGetManyResponseDTO,
-} from "@/shared/types/api/generated";
+import { NewsGetManyResponseDTO } from "@/shared/types/api/generated";
 import { ROUTES } from "@/shared/config/routes";
 
 import styles from "./NewsListContent.module.scss";
@@ -21,29 +18,28 @@ type NewsListContentProps = {
 
 const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
   const { forLastWeek } = useNewsList();
-  const { data, isFetching, refetch } = useGetManyNewsQuery({
+  const [nextCursor, setNextCursor] = useState<string | undefined>(
+    initialData.meta.nextCursor || undefined,
+  );
+  const { data, isFetching } = useGetManyNewsQuery({
     size: 10,
     forLastWeek,
+    nextCursor,
   });
-  const [currentNews, setCurrentNews] = useState<GetNewsResponseDTO[]>(
-    initialData.results,
-  );
-  const { handleScroll } = useHandleScroll(refetch);
+  const { handleScroll } = useHandleScroll();
 
   useEffect(() => {
-    const scrollEvent = async () =>
-      await handleScroll(data?.meta.hasMore, isFetching);
+    const scrollEvent = () =>
+      handleScroll(data?.meta.hasMore, isFetching, () =>
+        setNextCursor(data?.meta?.nextCursor || undefined),
+      );
 
     window.addEventListener("scroll", scrollEvent);
 
     return () => window.removeEventListener("scroll", scrollEvent);
-  }, [isFetching, refetch]);
+  }, [isFetching, data]);
 
-  useEffect(() => {
-    data && data.results && setCurrentNews(data.results);
-  }, [forLastWeek]);
-
-  if (!currentNews) {
+  if (!data?.results) {
     return (
       <div className={styles.info}>
         <span>Новости не найдены</span>
@@ -53,30 +49,32 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
 
   return (
     <div className={styles.news__list}>
-      {currentNews.map((news, index) => (
-        <div key={index} className={styles.news__item_short}>
-          <div className={styles.news__header}>
-            <div className={styles.header__info}>
-              <div className={styles.header__title}>
-                <h3>{news?.title}</h3>
+      {data &&
+        data.results &&
+        data.results.map((news, index) => (
+          <div key={index} className={styles.news__item_short}>
+            <div className={styles.news__header}>
+              <div className={styles.header__info}>
+                <div className={styles.header__title}>
+                  <h3>{news?.title}</h3>
+                </div>
+                <p>{getFormattedDate(news?.createdAt.toString())}</p>
               </div>
-              <p>{getFormattedDate(news?.createdAt.toString())}</p>
+              <div className={styles.header__description}>
+                <p>{news?.shortDescription}</p>
+                <LinkComponent
+                  text="Читать больше"
+                  href={`${ROUTES.NEWS}/${news.id}`}
+                />
+              </div>
             </div>
-            <div className={styles.header__description}>
-              <p>{news?.shortDescription}</p>
-              <LinkComponent
-                text="Читать больше"
-                href={`${ROUTES.NEWS}/${news.id}`}
-              />
-            </div>
+            <img src={news.imageUrl || undefined} alt={news.title} />
           </div>
-          <img src={news.imageUrl || undefined} alt={news.title} />
-        </div>
-      ))}
+        ))}
 
       {isFetching && <div>Загрузка дополнительных новостей...</div>}
 
-      {!data?.meta.hasMore && currentNews.length > 0 && (
+      {!data?.meta.hasMore && data.results.length > 0 && (
         <div>Все новости загружены</div>
       )}
     </div>
