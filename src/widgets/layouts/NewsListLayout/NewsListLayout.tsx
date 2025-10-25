@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 
 import TopNewsList from "@/pages/news/top-news-list";
-import { NewsListTabs } from "@/widgets/layouts/NewsListLayout/tabs/NewsListTabs";
+import { NewsListTabs } from "@/widgets/layouts/NewsListLayout/ui/tabs/NewsListTabs";
 import { NewsListProvider } from "@/shared/libs/NewsListContext/NewsListProvider";
 
 import styles from "./NewsListLayout.module.scss";

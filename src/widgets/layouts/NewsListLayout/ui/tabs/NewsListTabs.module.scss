@@ -1,0 +1,23 @@
+$bg-default-color: var(--background-main-color);
+$bg-active-color: var(--control-main-color);
+
+.tabs-list {
+  background: inherit !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 23vw;
+}
+
+.tabs-trigger {
+  background-color: $bg-default-color !important;
+  color: $bg-active-color !important;
+  padding: 8px 16px !important;
+  border-radius: 40px !important;
+}
+
+.tabs-trigger[data-state="active"] {
+  background-color: $bg-active-color !important;
+  color: $bg-default-color !important;
+}

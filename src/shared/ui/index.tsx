@@ -13,6 +13,15 @@ import { InputPassword } from "components/inputs/input-password/input-password";
 import Link, { LinkProps } from "components/link/link";
 import { Skeleton, SkeletonProps } from "components/skeleton/skeleton";
 import Spinner, { SpinnerProps } from "components/spinner/spinner";
+import { TabsRoot, TabsRootProps } from "components/tabs/ui/root/tabs-root";
+import {
+  TabsList,
+  TabsListProps,
+} from "components/tabs/ui/tabs-list/tabs-list";
+import {
+  TabsTrigger,
+  TabsTriggerProps,
+} from "components/tabs/ui/tabs-trigger/tabs-trigger";
 
 export const ButtonComponent = Button as ComponentType<ButtonProps>;
 
@@ -31,3 +40,10 @@ export const LinkComponent = Link as ComponentType<LinkProps>;
 export const SkeletonComponent = Skeleton as ComponentType<SkeletonProps>;
 
 export const SpinnerComponent = Spinner as ComponentType<SpinnerProps>;
+
+export const TabsRootComponent = TabsRoot as ComponentType<TabsRootProps>;
+
+export const TabsListComponent = TabsList as ComponentType<TabsListProps>;
+
+export const TabsTriggerComponent =
+  TabsTrigger as ComponentType<TabsTriggerProps>;
