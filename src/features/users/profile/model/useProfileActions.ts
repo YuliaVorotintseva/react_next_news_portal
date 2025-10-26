@@ -10,8 +10,10 @@ import {
 
 export const useProfileActions = ({
   onOpenToast,
+  username,
 }: {
   onOpenToast: (text: string, isSuccess: boolean) => ReactNode;
+  username: string;
 }) => {
   const [updateProfileError, setUpdateProfileError] = useState<string | null>(
     null,
@@ -24,7 +26,7 @@ export const useProfileActions = ({
   }>({ text: "Данные успешно изменены", isSuccess: true });
 
   const methods = useForm<ProfileFormData>({
-    defaultValues: defaultProfileValues,
+    defaultValues: { ...defaultProfileValues, username },
     resolver: ProfileFormResolver,
     mode: "onBlur",
   });

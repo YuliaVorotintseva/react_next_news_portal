@@ -31,7 +31,10 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
     toast(<Alert text={text} isSuccess={isSuccess} />, { autoClose: false });
 
   const { methods, control, dirtyFields, onSubmit, updateProfileError } =
-    useProfileActions({ onOpenToast: handleOpenToast });
+    useProfileActions({
+      onOpenToast: handleOpenToast,
+      username: user?.username || "unknown",
+    });
 
   return (
     <div className={styles.auth}>
@@ -67,25 +70,18 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
                 )}
               </div>
               <div className={styles.update__field}>
-                <Controller
-                  name="password"
-                  control={control}
-                  render={({ field }) => (
-                    <div className={styles.input__with_info}>
-                      <InputPasswordComponent
-                        {...field}
-                        label={"Пароль"}
-                        value={"Password123!"}
-                        contentLeft={<></>}
-                        disabled
-                      />
-                      <span className={styles.message}>
-                        {user &&
-                          `Изменен ${format(parseISO(user.updatedAt), "d.MM.yy")}`}
-                      </span>
-                    </div>
-                  )}
-                />
+                <div className={styles.input__with_info}>
+                  <InputPasswordComponent
+                    label={"Пароль"}
+                    value={"Password123!"}
+                    contentLeft={<></>}
+                    disabled
+                  />
+                  <span className={styles.message}>
+                    {user &&
+                      `Изменен ${format(parseISO(user.updatedAt), "d.MM.yy")}`}
+                  </span>
+                </div>
                 <div className={styles.btn__change}>
                   <ButtonComponent
                     size="small"
