@@ -32,7 +32,7 @@ export const NewsAPI = CoreAPI.injectEndpoints({
         }
         return {
           ...newPage,
-          data: [...currentCache.results, ...newPage.results],
+          results: [...currentCache.results, ...newPage.results],
           meta: newPage.meta,
         };
       },
