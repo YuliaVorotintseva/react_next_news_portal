@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -14,19 +14,12 @@ import {
   useGetMeQuery,
   useUpdateProfileMutation,
 } from "@/shared/store/api/UsersAPI";
+import { showToast } from "@/shared/utils/showToast";
 
-export const useUpdatePasswordActions = ({
-  onOpenToast,
-}: {
-  onOpenToast: (text: string, isSuccess: boolean) => ReactNode;
-}) => {
+export const useUpdatePasswordActions = () => {
   const [updatePasswordError, setUpdatePasswordError] = useState<string | null>(
     null,
   );
-  const [alertData, setAlertData] = useState<{
-    text: string;
-    isSuccess: boolean;
-  }>({ text: "Данные успешно изменены", isSuccess: true });
   const { data: user } = useGetMeQuery();
   const [updateProfile] = useUpdateProfileMutation();
 
@@ -58,13 +51,11 @@ export const useUpdatePasswordActions = ({
         throw new Error(errorMessage);
       }
 
-      setAlertData({ text: "Пароль изменен", isSuccess: true });
+      showToast("Пароль изменен", true);
     } catch (error: unknown) {
       console.log(error);
       setUpdatePasswordError(errorMessage);
-      setAlertData({ text: "Не удалось сохранить пароль", isSuccess: false });
-    } finally {
-      onOpenToast(alertData.text, alertData.isSuccess);
+      showToast("Не удалось сохранить пароль", false);
     }
   });
 

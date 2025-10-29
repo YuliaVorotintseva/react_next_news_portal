@@ -3,7 +3,7 @@
 import { FC } from "react";
 import { useRouter } from "next/navigation";
 import { format, parseISO } from "date-fns";
-import { toast, ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import { Controller, FormProvider } from "react-hook-form";
 
 import {
@@ -11,7 +11,6 @@ import {
   InputDefaultComponent,
   InputPasswordComponent,
 } from "@/shared/ui";
-import { Alert } from "@/shared/ui/alerts/Alert";
 import { ROUTES } from "@/shared/config/routes";
 import { useGetMeQuery } from "@/shared/store/api/UsersAPI";
 import { useProfileActions } from "../model/useProfileActions";
@@ -27,12 +26,8 @@ export const ProfileForm: FC<ProfileFormProps> = ({ onClick }) => {
   const { data: user } = useGetMeQuery();
   const router = useRouter();
 
-  const handleOpenToast = (text: string, isSuccess: boolean) =>
-    toast(<Alert text={text} isSuccess={isSuccess} />, { autoClose: false });
-
   const { methods, control, dirtyFields, onSubmit, updateProfileError } =
     useProfileActions({
-      onOpenToast: handleOpenToast,
       username: user?.username || "unknown",
     });
 

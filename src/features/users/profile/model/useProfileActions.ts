@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useUpdateProfileMutation } from "@/shared/store/api/UsersAPI";
@@ -7,23 +7,13 @@ import {
   ProfileFormData,
   ProfileFormResolver,
 } from "../lib/form-resolver";
+import { showToast } from "@/shared/utils/showToast";
 
-export const useProfileActions = ({
-  onOpenToast,
-  username,
-}: {
-  onOpenToast: (text: string, isSuccess: boolean) => ReactNode;
-  username: string;
-}) => {
+export const useProfileActions = ({ username }: { username: string }) => {
   const [updateProfileError, setUpdateProfileError] = useState<string | null>(
     null,
   );
   const [updateProfile] = useUpdateProfileMutation();
-
-  const [alertData, setAlertData] = useState<{
-    text: string;
-    isSuccess: boolean;
-  }>({ text: "Данные успешно изменены", isSuccess: true });
 
   const methods = useForm<ProfileFormData>({
     defaultValues: { ...defaultProfileValues, username },
@@ -45,13 +35,11 @@ export const useProfileActions = ({
         throw new Error("Не удалось обновить данные профиля");
       }
 
-      setAlertData({ text: "Логин изменен", isSuccess: true });
+      showToast("Логин изменен", true);
     } catch (error: unknown) {
       console.log(error);
       setUpdateProfileError("Авторизация не выполнена");
-      setAlertData({ text: "Не удалось изменить логин", isSuccess: false });
-    } finally {
-      onOpenToast(alertData.text, alertData.isSuccess);
+      showToast("Не удалось изменить логин", false);
     }
   });
 

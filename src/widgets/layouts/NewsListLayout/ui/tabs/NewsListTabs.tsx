@@ -9,23 +9,30 @@ import {
 
 import styles from "./NewsListTabs.module.scss";
 
+const TabsValues = {
+  lastWeek: "last-week",
+  thisWeek: "this-week",
+};
+
 export const NewsListTabs = () => {
   const { forLastWeek, setForLastWeek } = useNewsList();
 
   return (
     <TabsRootComponent
-      value={forLastWeek ? "last-week" : "this-week"}
-      onValueChange={(value: string) => setForLastWeek(value === "last-week")}
+      value={forLastWeek ? TabsValues.lastWeek : TabsValues.thisWeek}
+      onValueChange={(value: string) =>
+        setForLastWeek(value === TabsValues.lastWeek)
+      }
     >
       <TabsListComponent className={styles["tabs-list"]}>
         <TabsTriggerComponent
-          value="this-week"
+          value={TabsValues.thisWeek}
           className={styles["tabs-trigger"]}
         >
           Эта неделя
         </TabsTriggerComponent>
         <TabsTriggerComponent
-          value="last-week"
+          value={TabsValues.lastWeek}
           className={styles["tabs-trigger"]}
         >
           Прошлая неделя

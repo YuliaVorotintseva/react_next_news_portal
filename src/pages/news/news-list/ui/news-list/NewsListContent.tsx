@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useEffect, useState } from "react";
+import { FC, useState } from "react";
 
 import { useNewsList } from "@/shared/libs/NewsListContext/useNewsList";
 import { LinkComponent } from "@/shared/ui";
@@ -26,18 +26,13 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
     forLastWeek,
     nextCursor,
   });
-  const { handleScroll } = useHandleScroll();
 
-  useEffect(() => {
-    const scrollEvent = () =>
-      handleScroll(data?.meta.hasMore, isFetching, () =>
-        setNextCursor(data?.meta?.nextCursor || undefined),
-      );
-
-    window.addEventListener("scroll", scrollEvent);
-
-    return () => window.removeEventListener("scroll", scrollEvent);
-  }, [isFetching, data]);
+  useHandleScroll({
+    hasNextPage: data?.meta.hasMore,
+    isLoading: isFetching,
+    nextCursor: data?.meta.nextCursor,
+    onLoadMore: setNextCursor,
+  });
 
   if (!data?.results) {
     return (
@@ -49,28 +44,26 @@ const NewsListContent: FC<NewsListContentProps> = ({ initialData }) => {
 
   return (
     <div className={styles.news__list}>
-      {data &&
-        data.results &&
-        data.results.map((news, index) => (
-          <div key={index} className={styles.news__item_short}>
-            <div className={styles.news__header}>
-              <div className={styles.header__info}>
-                <div className={styles.header__title}>
-                  <h3>{news?.title}</h3>
-                </div>
-                <p>{getFormattedDate(news?.createdAt.toString())}</p>
+      {data.results.map((news, index) => (
+        <div key={index} className={styles.news__item_short}>
+          <div className={styles.news__header}>
+            <div className={styles.header__info}>
+              <div className={styles.header__title}>
+                <h3>{news?.title}</h3>
               </div>
-              <div className={styles.header__description}>
-                <p>{news?.shortDescription}</p>
-                <LinkComponent
-                  text="Читать больше"
-                  href={`${ROUTES.NEWS}/${news.id}`}
-                />
-              </div>
+              <p>{getFormattedDate(news?.createdAt.toString())}</p>
             </div>
-            <img src={news.imageUrl || undefined} alt={news.title} />
+            <div className={styles.header__description}>
+              <p>{news?.shortDescription}</p>
+              <LinkComponent
+                text="Читать больше"
+                href={`${ROUTES.NEWS}/${news.id}`}
+              />
+            </div>
           </div>
-        ))}
+          <img src={news.imageUrl || undefined} alt={news.title} />
+        </div>
+      ))}
 
       {isFetching && <div>Загрузка дополнительных новостей...</div>}
 
