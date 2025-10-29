@@ -1,0 +1,25 @@
+$bg-color: var(--background-main-color);
+$shadow-color: var(--control-pressed-color);
+
+.info {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 12px 1.4vw;
+  width: 88.8vw;
+  border-radius: 16px;
+  background-color: $bg-color;
+  box-shadow: 5px 5px 20px rgba(#424242, 0.1);
+}
+
+.container__private {
+  padding-top: 124px;
+  padding-bottom: 20px;
+}
+
+.content {
+  padding: 0 5.6vw;
+}

@@ -19,9 +19,18 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "components/*": ["./packages/ui-kit/dist/components/*"],
+      "icons/*": ["./packages/ui-kit/dist/icons/*"],
+      "helpers/*": ["./packages/ui-kit/dist/helpers/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "src/shared/ui"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/app/(userdata)/users/me/page.tsx"
+  ],
+  "exclude": ["node_modules", "packages/ui-kit/**"]
 }

@@ -1,0 +1,94 @@
+$bg-main-color: var(--background-main-color);
+$bg-secondary-color: var(--background-secondary-color);
+$btn-main-color: var(--control-main-color);
+$btn-hover-color: var(--control-hover-color);
+$btn-pressed-color: var(--control-pressed-color);
+$message-font-text: var(--font-text-small);
+
+.auth {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding-top: 100px;
+}
+
+.auth__wrapper {
+  position: relative;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  width: 34.72vw;
+  border-radius: 16px;
+  background-color: $bg-main-color;
+  padding: 50px 4.17vw;
+}
+
+.form__title {
+  margin-bottom: 40px;
+}
+
+.form__inputs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.link__container {
+  margin-top: 32px;
+}
+
+.link__to_signup {
+  color: $btn-main-color !important;
+  font-weight: bold !important;
+}
+
+.link__to_signup::after {
+  transform: translateY(-4px);
+  content: "";
+  background: $btn-main-color;
+  position: absolute;
+  width: 100%;
+  height: 1px;
+}
+
+.form__btn {
+  margin-top: 48px !important;
+  background-color: $btn-main-color !important;
+  width: 100% !important;
+}
+
+.form__btn:hover {
+  background-color: $btn-hover-color !important;
+}
+
+.update__field {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+}
+
+.error {
+  font-size: $message-font-text;
+  color: var(--incorrect-value-color);
+}
+
+.message {
+  font-size: $message-font-text;
+  color: var(--text-teritary-color);
+}
+
+.input__with_info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.btn__change {
+  align-self: center;
+}

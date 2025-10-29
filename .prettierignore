@@ -2,4 +2,6 @@
 build
 coverage
 node_modules
-src/shared/ui
+packages/ui-kit
+src/shared/types
+src/shared/types/api/

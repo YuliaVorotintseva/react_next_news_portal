@@ -1,0 +1,27 @@
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4vw;
+  top: 88px;
+  right: 3.3vw;
+  background-color: var(--background-main-color);
+  border-radius: 8px;
+  padding: 13px 24px;
+  z-index: 1;
+
+  @media screen and (width<=380px) {
+    gap: 3.2vw;
+    padding: 13px 16px;
+  }
+}
+
+.alert__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.alert__btn {
+  border: none;
+  border-color: inherit;
+}

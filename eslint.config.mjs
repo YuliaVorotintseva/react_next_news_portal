@@ -13,7 +13,9 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: [
-      "src/shared/ui/**",
+      "src/shared/types/api/generated/**",
+      "src/shared/types/**",
+      "packages/ui-kit/**",
       "node_modules/**",
       ".next/**",
       "out/**",
