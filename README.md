@@ -1,4 +1,6 @@
-# News Portal, task 5
+# News Portal
+
+## React, Next.js, RTK Query
 
 ### Сборка UI-kit подмодуля
 
